@@ -1,6 +1,6 @@
 /* Service worker — makes the game work with no internet at all. */
 
-const CACHE = "unicorn-story-time-v3";
+const CACHE = "unicorn-story-time-v4";
 
 const FILES = [
   "./",
