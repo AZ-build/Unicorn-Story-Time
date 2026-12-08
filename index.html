@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>Unicorn Story Time</title>
+<meta name="claude:search" content="A choose-your-own-adventure story game for young readers where you play as a unicorn on a seven-chapter quest to bring light back to a magical land. Tap choices, solve riddles and memory games, collect treasures and words, and dress up your unicorn. Purple night-sky storybook look with a read-aloud option.">
 <meta name="description" content="A choose-your-own-adventure unicorn story.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2A1B47">
+<meta name="theme-color" content="#17183A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,18 +16,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div id="stars" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
 
 <!-- ============ TITLE / SAVE SLOTS ============ -->
 <section id="scr-title" class="screen active">
   <div class="scroll-area center-col">
-    <div class="title-art">🦄</div>
+    <div class="title-art moon-window" id="title-art" aria-hidden="true"></div>
     <h1 class="game-title">Unicorn<br>Story Time</h1>
     <p class="game-sub">The Glimmerlight Chronicles</p>
+    <p class="game-chapters">Seven chapters, one brave unicorn</p>
     <div id="slot-list" class="slot-list"></div>
     <p class="tiny-note">Your adventure saves by itself on this device.</p>
   </div>
@@ -63,6 +69,7 @@
       <div class="chapter-name" id="chapter-name">Chapter One</div>
       <div class="chapter-sub" id="chapter-sub"></div>
     </div>
+    <button class="icon-btn" id="btn-read" title="Read to me">🗣️</button>
     <button class="icon-btn" id="btn-menu" title="Menu">☰</button>
   </header>
 
@@ -134,8 +141,9 @@
     <div class="pop-emoji">📖</div>
     <h3 id="word-title"></h3>
     <p id="word-def"></p>
+    <button class="word-hear" id="word-hear">🔊 Hear it</button>
     <div class="pop-tag" id="word-tag"></div>
-    <button class="btn primary full" onclick="UI.closePop('word-pop')">Got it</button>
+    <button class="btn primary full" id="word-ok">Got it</button>
   </div>
 </div>
 
@@ -147,6 +155,7 @@
     <h3 id="reward-name"></h3>
     <p id="reward-desc"></p>
     <button class="btn primary full" id="reward-ok">Wonderful!</button>
+    <button class="btn ghost full" id="reward-try" hidden>🎠 Try it on now</button>
   </div>
 </div>
 
@@ -158,8 +167,21 @@
     <button class="menu-item" data-go="bag">🎒 Your bag</button>
     <button class="menu-item" id="menu-back">⏪ Go back one step</button>
     <button class="menu-item warn" id="menu-restart">🔄 Start this story fresh</button>
+    <button class="menu-item" id="menu-size">🔠 Text size: Medium</button>
+    <button class="menu-item" id="menu-sound">🔔 Sounds: on</button>
     <button class="menu-item" id="menu-switch">👥 Switch saved game</button>
     <button class="btn ghost full" onclick="UI.closePop('menu-pop')">Close</button>
+  </div>
+</div>
+
+<div id="chapter-card" class="pop chapter-card" hidden>
+  <div class="cc-inner">
+    <div class="cc-num" id="cc-num">Chapter One</div>
+    <div class="cc-emoji" id="cc-emoji">🌅</div>
+    <h2 class="cc-title" id="cc-title"></h2>
+    <div class="cc-sub" id="cc-sub"></div>
+    <div class="cc-uni" id="cc-uni"></div>
+    <button class="btn primary cc-go" id="cc-go">Begin ✨</button>
   </div>
 </div>
 
@@ -177,6 +199,7 @@
 <script src="data/rewards.js"></script>
 <script src="data/story.js"></script>
 <script src="js/unicorn.js"></script>
+<script src="js/extras.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/ui.js"></script>
 <script>

@@ -1,6 +1,6 @@
 /* Service worker — makes the game work with no internet at all. */
 
-const CACHE = "unicorn-story-time-v4";
+const CACHE = "unicorn-story-time-v6";
 
 const FILES = [
   "./",
@@ -11,8 +11,14 @@ const FILES = [
   "./data/rewards.js",
   "./data/story.js",
   "./js/unicorn.js",
+  "./js/extras.js",
   "./js/engine.js",
   "./js/ui.js",
+  "./fonts/andika-latin-400-normal.woff2",
+  "./fonts/andika-latin-400-italic.woff2",
+  "./fonts/andika-latin-700-normal.woff2",
+  "./fonts/caprasimo-latin-400-normal.woff2",
+  "./fonts/caveat-latin-700-normal.woff2",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
@@ -32,17 +38,26 @@ self.addEventListener("activate", e => {
   );
 });
 
-/* Network first, so a freshly published update shows up;
-   falls back to the cache the moment there's no signal. */
+/* Network first, so a freshly published update shows up — but give up after
+   a few seconds and use the saved copy, so a weak signal in the car or a hotel
+   never leaves her staring at a blank screen. Only this app's own files are
+   handled; anything from another site is left alone. */
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request)
-      .then(res => {
+  if (new URL(e.request.url).origin !== self.location.origin) return;
+  e.respondWith((async () => {
+    const cached = await caches.match(e.request);
+    const net = fetch(e.request).then(res => {
+      if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
-  );
+      }
+      return res;
+    });
+    if (!cached) {
+      return net.catch(() => caches.match("./index.html"));
+    }
+    const slow = new Promise(r => setTimeout(() => r(cached), 3000));
+    return Promise.race([net.catch(() => cached), slow]);
+  })());
 });

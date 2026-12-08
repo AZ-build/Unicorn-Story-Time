@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1B1030",
-  "theme_color": "#2A1B47",
+  "background_color": "#0E0F26",
+  "theme_color": "#17183A",
   "categories": ["games", "education", "kids"],
   "icons": [
     { "src": "icons/favicon-32.png", "sizes": "32x32", "type": "image/png", "purpose": "any" },

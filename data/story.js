@@ -311,8 +311,8 @@ const STORY = {
       "By the time the woods rose up in front of you, the silver feather in your pack had stopped pointing north.",
       "It was pointing straight at the trees.",
       "Somewhere in there, something had taken the light out of the water. And somewhere past that, on a black mountain, the Moonwell had gone out.",
-      "You were seven years old, your horn had been glowing for exactly one day, and you had absolutely no idea what you were doing. You went anyway, determined and slightly terrified, which is how most important things get started.",
-      "You went in anyway.",
+      "You were seven years old, your horn had been glowing for exactly one day, and you had absolutely no idea what you were doing.",
+      "You went in anyway, determined and slightly terrified, which is how most important things get started.",
       "<strong>— End of Chapter One —</strong>"
     ],
     choices: [{ t: "🌲 Begin Chapter Two", to: "c2_edge" }]
@@ -468,7 +468,7 @@ const STORY = {
       "The Lantern Path was every bit as lovely as it looked.",
       "The mushrooms brightened as you approached — dazzling for a moment, then dimming politely behind you as though embarrassed. Glowworms hung from the branches in loops and swags, like someone had decorated for a party and then forgotten to have it.",
       "One mushroom, smaller than the rest, unscrewed itself from the ground and hopped into your pack.",
-      "“It does that,” said a glowworm, upside down, in no hurry at all. “Don't linger. Things linger here and then they live here. It's a whole process.” “It gets brighter when you're frightened. Handy. Slightly nosy.”"
+      "“It does that,” said a glowworm, upside down, in no hurry at all. “Lantern mushrooms pick their people. It gets brighter when you're frightened. Handy. Slightly nosy.” He swung a little. “And don't linger. Things linger here and then they live here. It's a whole process.”"
     ],
     choices: [
       { t: "👀 “Do you know about a star key?”", to: "c2_glowworm", trait: "curious" },
@@ -551,7 +551,7 @@ const STORY = {
       q: "How many moonberries should you pick?<br><br>An <strong>even</strong> number.<br><strong>More</strong> than four.<br><strong>Less</strong> than eight.",
       options: ["5", "6", "7", "8"],
       answer: 1,
-      hint: "Only two numbers sit between four and eight without touching them: five, six and seven. Which one can be split into two equal halves?",
+      hint: "Three numbers sit between four and eight: five, six and seven. Which one can be split into two equal halves?",
       right: "You picked six. Somewhere in the grove, something that had been holding its breath let it out.",
       wrong: "The bushes rustled. Not angry. Just... waiting. Have another think.",
       to: "c2_berries",
@@ -685,7 +685,7 @@ const STORY = {
   c3_magpie: {
     art: "🐦‍⬛",
     text: [
-      "You had taken perhaps nine steps when something black and white came out of the lanterns like a thrown knife.",
+      "You had taken perhaps nine steps when something black and white came out of the lanterns like a dart.",
       "There was a snatch, a flurry, one indignant squawk from Pipkin — and the magpie, nimble as a thrown knife and twice as pleased with herself, was already twenty feet up, banking hard between two towers, with your Hush Bell glittering in her beak.",
       "The market did not stop. Nobody even looked up. Apparently this happened a lot.",
       "“That,” said the frog on the tuba, “was Vex. Sorry. She's got a whole hoard up in the clocktower. Nobody gets it back.”",
@@ -728,7 +728,7 @@ const STORY = {
 
   c3_kind: {
     art: "🪺",
-    give: { cosmetics: ["neck_pearl", "aura_petal", "mane_star"], treasures: ["t_charm", "t_marble"], badges: ["b_kind3", "b_allpaths"] },
+    give: { cosmetics: ["neck_pearl", "aura_petal", "mane_star"], treasures: ["t_charm", "t_marble"], badges: ["b_kind3", "b_allpaths"], flags: { vexFriend: true } },
     text: [
       "You climbed the tower stairs slowly, so she could hear you coming, and stopped a long way back.",
       "“I'm not here to take anything,” you said. “I just wanted to ask why.”",
@@ -738,7 +738,8 @@ const STORY = {
       "You looked at the eggs. You looked at the Hush Bell, silver and bright and warm in the lantern glow, right at the centre of the ring.",
       "“Keep it,” you said. “Till they hatch.”",
       "Vex did not say anything for a long moment. Then she pushed something across the floor to you with her beak: a small ring, worn smooth, older than the tower.",
-      "“Not stolen,” she said. “Given. There's a difference and I know it.” There was so much gratitude in her rough little voice, and so much of it was sincere, that you had to look at the floor for a second."
+      "“Not stolen,” she said. “Given. There's a difference and I know it.” There was so much gratitude in her rough little voice, and so much of it was sincere, that you had to look at the floor for a second.",
+      "Then she nudged the Hush Bell after it. “And take that back. It's no good for warming eggs. It isn't a shiny thing, it's a <em>listening</em> thing. It's been listening for you since you walked in.”"
     ],
     choices: [{ t: "Go back down the stairs", to: "c3_recovered" }]
   },
@@ -862,7 +863,7 @@ const STORY = {
   c3_who: {
     art: "🧭",
     text: [
-      "The turtle didn't answer straight away. The turtle was wary of the question, and seldom answered it. Then she reached under her own shell — which took some doing — and brought out a small brass compass, green with age.",
+      "The turtle didn't answer straight away. She was wary of that question, and seldom answered it. Then she reached under her own shell — which took some doing — and brought out a small brass compass, green with age.",
       "“Nobody knows who,” she said. “But this knows <em>where</em>. It's a Wandering Compass. It doesn't point north. It points at whatever you miss most.”",
       "She set it down. The needle spun, wobbled, and swung round to point at the black mountain.",
       "“Well now,” said the turtle. “Isn't that something. You've never even been there.”",
@@ -885,26 +886,1107 @@ const STORY = {
       "In the silence, small and clear and quite close by, your Hush Bell rang — and a Hush Bell has no clapper, and a Hush Bell cannot ring, and every single creature in the Cloud Market turned to look at you.",
       "<strong>— End of Chapter Three —</strong>"
     ],
-    choices: [{ t: "🌙 What happens next...", to: "c3_tobecontinued" }]
-  },
+    choices: [{ t: "🐋 Begin Chapter Four", to: "c4_bell" }]
+  }
 
-  c3_tobecontinued: {
-    art: "🦄",
+  }
+}
+,
+
+/* ============================================================
+   CHAPTER FOUR — THE LONG ROAD NORTH
+   A paragraph written as { req: {...}, t: "..." } only shows up
+   if she has that treasure / flag. That's how her earlier
+   choices echo forward through the rest of the story.
+   ============================================================ */
+{
+  id: "ch4",
+  emoji: "🐋",
+  title: "The Long Road North",
+  subtitle: "A whale, a blizzard, and the other half",
+  requires: "ch3",
+  startNode: "c4_bell",
+  nodes: {
+
+  c4_bell: {
+    art: "🔔",
     text: [
-      "<strong>To be continued.</strong>",
-      "Chapter Four — <em>The Long Road North</em> — is still being written.",
-      "In the meantime: you can visit the <strong>Stable</strong> to dress up your unicorn with everything you've earned, check your <strong>Treasures</strong>, count your <strong>Word Chest</strong>, and look at your <strong>Badges</strong>.",
-      "And if you want to know what would have happened if you'd chosen differently — you can go back and find out. There are paths in these three chapters that you haven't seen yet.",
-      "There's a whole different way through the Whispering Woods. And there are three ways to deal with a magpie."
+      "The Hush Bell rang one more time — a small, clear note, like someone very far away saying your name — and then it was quiet.",
+      "Four hundred creatures stared at you. A frog lowered his tuba. Somebody dropped a pie.",
+      "The market keeper pushed through the crowd, wiping her hands on her striped apron. She looked at the bell. She looked at your horn. She looked north, at the black mountain, and her face went soft and serious.",
+      "“Well,” she said. “I suppose you'll be wanting to go <em>there</em>.”",
+      "“How far is it?”",
+      "“Nine days on hoof. Through the Frostfern Hills, over the frozen gorge, and up the coldest mountain in the world.” She sniffed. “Or one night, if you catch the whale.”",
+      "“The <em>what</em>?” said Pipkin."
     ],
     choices: [
-      { t: "🎠 Go to the Stable", to: "c3_tobecontinued", goStable: true },
-      { t: "🗺️ Back to the chapter map", to: "c3_tobecontinued", goMap: true }
+      { t: "🐋 “I'd like to catch the whale, please.”", to: "c4_wait", trait: "curious" },
+      { t: "🪙 Flip the troll coin to decide", to: "c4_coin", req: { treasure: "t_coin" } }
+    ]
+  },
+
+  c4_coin: {
+    art: "🪙",
+    text: [
+      "You balanced Grunda's coin on your hoof and flipped it high into the lantern light.",
+      "“Face, we take the whale,” you said. “Other face, we walk for nine days.”",
+      "The coin came down. Face.",
+      "“Which face?” asked Pipkin.",
+      "You looked. It was a face. The other side was also a face. They were both making the exact same rude expression.",
+      "“That,” said Pipkin, “is a <em>terrible</em> coin.”",
+      "“It's an excellent coin,” you said, “for annoying hedgehogs.” Then you both laughed so hard that the market keeper had to wait, tapping her foot, until you were finished."
+    ],
+    choices: [{ t: "Catch the whale after all", to: "c4_wait" }]
+  },
+
+  c4_wait: {
+    art: "🌕",
+    text: [
+      "The keeper led you to the very highest platform in the market, where there was nothing but a wooden bench, a rusty bell on a post, and an enormous amount of sky.",
+      "“He comes past at moonrise,” she said. “Ring the bell. Be polite. Don't mention his weight. He's sensitive about it.”",
+      "You waited. The moon came up, round and pale, and the clouds below turned silver.",
+      "Then one of the clouds <em>moved</em>.",
+      "It rose up out of the fog, slow and colossal, and it was a whale — a whale made entirely of cloud, as big as the whole market, with soft grey fins and a long curling tail and two kind, enormous, rain-coloured eyes.",
+      "He opened his mouth and sang. It was the lowest sound you had ever heard. You felt it in your hooves, your ribs, the very tip of your horn.",
+      "“Oh my,” whispered Pipkin. “Oh my, oh my, oh my.”"
+    ],
+    choices: [{ t: "🔔 Ring the bell", to: "c4_whale" }]
+  },
+
+  c4_whale: {
+    art: "🐋",
+    text: [
+      "“Bartholomew,” said the whale, when you asked his name. His voice was like distant thunder that had decided to be friendly. “Climb aboard, little horn. I know where you're going. Everyone on the mountain road is going to the same place this week.”",
+      "His back was soft and cool and very slightly damp, like lying on a cloud, which you were.",
+      "Then he swam up into the night, and the Cloud Market dropped away below you, a tiny bright handful of lanterns, and then it was gone.",
+      { req: { treasure: "t_ribbon" }, t: "The Skyweaver's ribbon in your mane fluttered and flapped in the wind and, out of pure boredom, tied itself into eleven small bows." },
+      { req: { treasure: "t_feather" }, t: "In your pack, the silver feather stirred. You took it out. It wasn't pointing north any more. It was pointing straight at the black mountain, and it was trembling." },
+      "The stars were very close up here. You could have licked one."
+    ],
+    choices: [
+      { t: "💗 Sing back to him", to: "c4_song", trait: "kind" },
+      { t: "👀 “Did you see the shape that flew past the moon?”", to: "c4_shape", trait: "curious" },
+      { t: "🗺️ Show him your half of the map", to: "c4_mapwhale", req: { treasure: "t_map" }, trait: "clever" }
+    ]
+  },
+
+  c4_song: {
+    art: "🎶",
+    give: { treasures: ["t_shell"], cosmetics: ["aura_notes"] },
+    text: [
+      "You didn't know any whale songs. So you sang the only thing you knew all the way through, which was a silly song about a goat who wanted to be a cloud.",
+      "Bartholomew went completely still.",
+      "Then he sang it back to you — your silly goat song — but slow and deep and enormous, the way only a whale can, and it was suddenly the most beautiful thing you had ever heard. Pipkin cried a little. He said it was the wind.",
+      "“Nobody has sung to me,” said Bartholomew, “in three hundred years.” He blew gently out of his spout, and a small spiral shell came tumbling down out of the mist and landed by your hoof.",
+      "You held it to your ear. Inside it, very faintly, a whale was singing about a goat."
+    ],
+    choices: [{ t: "Keep it forever", to: "c4_drop" }]
+  },
+
+  c4_shape: {
+    art: "🌑",
+    give: { flags: { knowsGloam: true } },
+    text: [
+      "Bartholomew was quiet for so long that you thought he hadn't heard.",
+      "“I saw it,” he said at last. “And I have seen it once before. A thousand years ago, on the very first night the Moonwell was lit. Something slipped down into the dark at the bottom of the well, just as the light came pouring out of the top.”",
+      "“Was it a monster?” asked Pipkin, in a very small voice.",
+      "“I don't think so,” said the whale. “Monsters are loud. Monsters want you to see them.” He rolled one great eye up toward the mountain. “That thing was <em>shy</em>.”",
+      "You thought about that for a long time, rocking on the back of a whale, under the stars."
+    ],
+    choices: [{ t: "Hold on tight", to: "c4_drop" }]
+  },
+
+  c4_mapwhale: {
+    art: "🗺️",
+    give: { flags: { mapClue: true } },
+    text: [
+      "You unrolled the mole's half-map on Bartholomew's back and held it flat against the wind.",
+      "The whale squinted at it with one eye the size of a pond.",
+      "“Ah,” he rumbled. “I know that handwriting. That's a hare's map. Only hares draw the hills that wiggly.” He sniffed. “The fellow who lost it was in a dreadful hurry last winter. Ran right under me going south, fast as a sneeze.”",
+      "“Do you know where he lives?”",
+      "“Hares live where hares live,” said Bartholomew mysteriously. Then he added, much less mysteriously, “Under the big hill with the crooked chimney. You can't miss it. It's the only chimney.”"
+    ],
+    choices: [{ t: "Roll the map up safe", to: "c4_drop" }]
+  },
+
+  c4_drop: {
+    art: "🏔️",
+    text: [
+      "By dawn the air had turned sharp and glittering, and the land below was white.",
+      "“This is as far as I go,” said Bartholomew. “The mountain wind and I do not get along. It tickles.” He curled his tail down to the ground like a slide. “Off you get. Mind the bottom.”",
+      "You slid all the way down his tail — whooooosh — and shot off the end and landed nose-first in a snowdrift so deep that only your horn was sticking out.",
+      "Pipkin landed next to you with a soft <em>pff</em>. When you dug him out, he was perfectly round and perfectly white.",
+      "“I'm a snowball now,” he said, with great dignity. “This is my life.”",
+      "Bartholomew sang one long low goodbye, and swam away into the morning."
+    ],
+    choices: [{ t: "Shake off the snow", to: "c4_hills" }]
+  },
+
+  c4_hills: {
+    art: "🌨️",
+    text: [
+      "The Frostfern Hills were beautiful in the brittle, glittering way that cold things are beautiful. Ferns made of frost grew in little forests along the ground and chimed when you brushed them.",
+      "But the sky was turning a heavy, bruised grey. The wind had started to howl in a way you did not like. And the first flakes of snow were coming sideways.",
+      "“That,” said Pipkin, “is a blizzard. I know because I have been worried about blizzards my whole life and I have finally met one.”",
+      "Mount Moonwell was a dark shape far ahead. Then the snow thickened, and it vanished."
+    ],
+    choices: [
+      { t: "🦁 Push on through the storm", to: "c4_storm", trait: "brave" },
+      { t: "🧠 Dig a snow shelter and wait", to: "c4_shelter", trait: "clever" },
+      { t: "👀 Follow the tiny footprints in the snow", to: "c4_tracks", trait: "curious" }
+    ]
+  },
+
+  c4_storm: {
+    art: "❄️",
+    give: { cosmetics: ["coat_frost"] },
+    text: [
+      "You put your head down and walked into the storm.",
+      "Snow stung your eyes. The wind pushed and pushed. The whole world went white, and white, and white, until you couldn't tell up from down.",
+      "So you lit your horn. You made it glow as bright as you possibly could, a little lantern in all that white, and you kept walking toward nothing, one hoof at a time.",
+      { req: { treasure: "t_marble" }, t: "In your pack, the Sky Marble grew warm. You took it out, and the tiny storm inside it pressed right up against the glass, and the big storm outside went suddenly, strangely calm — as if two storms had nodded politely at each other." },
+      "When you finally stopped to rest, there was frost all over your coat, sparkling like sugar. It didn't melt. It decided to stay.",
+      "And through the snow, quite close, you saw a small square of warm yellow light. A window. And above it, a crooked chimney."
+    ],
+    choices: [{ t: "Knock on the door", to: "c4_hares" }]
+  },
+
+  c4_shelter: {
+    art: "⛄",
+    give: { treasures: ["t_frostfern"] },
+    text: [
+      "You had read once (or Pipkin had told you, or you had dreamed it) that snow keeps you warm if you're <em>inside</em> it instead of underneath it.",
+      "So you dug. You dug a round little room in the side of a drift, with a low door to keep out the wind, and you and Pipkin crawled inside and curled up together.",
+      "It was blue in there, and quiet, and surprisingly snug. The storm roared past outside like a train that had forgotten all about you.",
+      "Growing in the wall of your snow-room was a fern made entirely of frost, perfect and delicate, every leaf a tiny feather of ice. When you touched it, it came away in your hoof and did not melt at all.",
+      "After a while there was a knock on your snow door.",
+      "“Excuse me,” said a polite voice. “Are you lost, or are you camping? Granny wants to know.”"
+    ],
+    choices: [{ t: "Peek out", to: "c4_hares" }]
+  },
+
+  c4_tracks: {
+    art: "🐾",
+    give: { treasures: ["t_frostfern"] },
+    text: [
+      "Right in front of your hooves, already filling up with snow, was a line of small footprints. Two long ones. Two round ones. Two long ones. Two round ones.",
+      "“Something hopped here,” you said. “Not long ago.”",
+      "You followed them. They went around a boulder, under a frost-fern forest (you snagged a frost fern on your way through — it didn't melt), down into a hollow and up the other side, and every time the snow tried to fill them in, you found the next one just in time.",
+      "Pipkin rode on your back and called out “LEFT” and “RIGHT” and “I DON'T KNOW” with great enthusiasm.",
+      "The tracks ended at a round green door in the side of a hill, under a crooked chimney puffing cheerful smoke."
+    ],
+    choices: [{ t: "Knock on the round green door", to: "c4_hares" }]
+  },
+
+  c4_hares: {
+    art: "🐇",
+    give: { cosmetics: ["head_bobble"] },
+    text: [
+      "The door flew open, and you were pulled inside by about thirty small paws.",
+      "It was a warren — a whole cozy home dug into the hill, full of round rooms and crackling fires and so many snow hares you lost count at nineteen. There were baby hares on the stairs, hares in the hallway, and one very small hare asleep inside a teapot.",
+      "In the middle of it all, in a rocking chair, sat the oldest hare you had ever seen, knitting at tremendous speed.",
+      "“I'm Granny Thistledown,” she said, without dropping a stitch. “You're frozen. Sit by the fire. Eat this soup. Put this on.”",
+      "“This” was a knitted hat with a big fluffy bobble on top, already exactly your size. You had not seen her start it. You suspected she had knitted it while you were taking your boots off, except you don't have boots.",
+      "Behind her chair, a young hare with very long ears was peering at you with wide, guilty eyes."
+    ],
+    choices: [{ t: "Eat the soup (it's really good soup)", to: "c4_juniper" }]
+  },
+
+  c4_juniper: {
+    art: "🐰",
+    text: [
+      "The young hare's name was Juniper, and he was the fastest hare in the Frostfern Hills, and he would not stop looking at your horn.",
+      "“You're going up the mountain,” he said finally. “Aren't you.”",
+      "“Yes.”",
+      "His ears drooped. “I tried that. Last winter. I had a map and everything. I got halfway up and I heard something breathing in the dark, and I ran. I ran so fast I left half my map in a market and didn't even go back for it.”",
+      { req: { flag: "mapClue" }, t: "You and Pipkin looked at each other. <em>The fellow in a dreadful hurry.</em>" },
+      "He looked at his feet. “Granny says I'm not a coward. Granny is just being nice.”"
+    ],
+    choices: [
+      { t: "💗 “Pipkin is scared of everything, and he's the bravest one I know.”", to: "c4_jun_kind", trait: "kind" },
+      { t: "🗺️ Show him the half of the map you're carrying", to: "c4_jun_map", req: { treasure: "t_map" } },
+      { t: "🙋 Ask Granny Thistledown what to do", to: "c4_granny" }
+    ]
+  },
+
+  c4_jun_kind: {
+    art: "🦔",
+    give: { treasures: ["t_map2"], flags: { juniperBrave: true } },
+    text: [
+      "“Pipkin is scared of grass,” you said. “And weather. And Tuesdays. He was scared of every single step of this whole journey, and he took every single step anyway.”",
+      "Pipkin went pink right up to his spines.",
+      "“Being scared isn't the opposite of brave,” you said. “It's the <em>beginning</em> of brave. You can't be brave about something that doesn't scare you.”",
+      "Juniper sat up very straight. Then he hopped away, came back, and pushed a folded paper into your hoof. Half a map. The <em>other</em> half.",
+      "“The secret way,” he said. “Not up the outside of the mountain. <em>Through</em> it. If I can't go, you should.” He swallowed. “And maybe... next time... I will.”"
+    ],
+    choices: [{ t: "Unfold it", to: "c4_mapwhole" }]
+  },
+
+  c4_jun_map: {
+    art: "🗺️",
+    give: { treasures: ["t_map2"], flags: { juniperBrave: true } },
+    text: [
+      "You unrolled the mole's half-map on the rug by the fire.",
+      "Juniper made a noise like a squeaky toy. He shot out of the room, shot back in with a folded paper, and laid it down beside yours.",
+      "The torn edges matched perfectly. The road that ran off the edge of your half ran straight onto his. The wiggly hills joined up. And where the two halves met, right in the middle, was a small drawing of a door in the side of the mountain, and the words <em>THE SINGING WAY</em>.",
+      "“You carried my map all the way here,” said Juniper, staring. “From the market. Without even knowing it was mine.”",
+      "“It wanted to come home, I think,” you said.",
+      "Juniper sat up very straight. “Then maybe it's not finished,” he said slowly. “And maybe... next time... neither am I.”"
+    ],
+    choices: [{ t: "Look at the whole map together", to: "c4_mapwhole" }]
+  },
+
+  c4_granny: {
+    art: "🧶",
+    text: [
+      "Granny Thistledown's needles slowed down, for the first time since you'd arrived.",
+      "“Juniper,” she said, “bring me the map from the wall.” Juniper went, ears drooping, and came back with half a map that had been pinned up beside the clock like a picture.",
+      "“You can have it,” Granny said to you, “if you help me with one small thing. I'm knitting mittens for the littlest ones. Each baby hare has <em>four</em> paws, and every paw gets a mitten.”",
+      "She nodded at three tiny hares asleep in a basket.",
+      "“How many mittens do I need for those three?”"
+    ],
+    puzzle: {
+      q: "Each baby hare has <strong>4 paws</strong>.<br>Every paw needs <strong>1 mitten</strong>.<br>There are <strong>3</strong> baby hares.<br><br>How many mittens?",
+      options: ["7", "10", "12", "16"],
+      answer: 2,
+      hint: "Count the paws one hare at a time: four for the first hare, four more for the second, four more for the third.",
+      right: "“Twelve,” said Granny, and finished the twelfth mitten in the exact same second. “Smart as a whip. Juniper, give our guest the map.”",
+      wrong: "Granny chuckled. “Close-ish. Count the paws again, love — I'll wait. I'm very good at waiting.”",
+      to: "c4_granny_map",
+      math: true
+    }
+  },
+
+  c4_granny_map: {
+    art: "🗺️",
+    give: { treasures: ["t_map2"] },
+    text: [
+      "Juniper handed you the map with both paws. His ears were still drooping.",
+      "So, very quietly, while Granny was busy with the mittens, you leaned down and said: “If it helps — I'm scared too. I've been scared since Chapter One.”",
+      "Juniper's ears went up a little bit. Just a little.",
+      "“Really?”",
+      "“Really. I just keep going anyway. Pipkin taught me that.”",
+      "Pipkin, who was asleep in a mitten, did not hear this, which is a shame, because he would have liked it very much."
+    ],
+    choices: [{ t: "Unfold the map", to: "c4_mapwhole" }]
+  },
+
+  c4_mapwhole: {
+    art: "🧭",
+    give: { flags: { hasWholeMap: true } },
+    text: [
+      "The map showed Mount Moonwell, huge and steep and drawn in careful wiggly lines.",
+      "Most of the mountain was covered in tiny warnings: <em>ICE</em>, <em>WIND</em>, <em>VERY WIND</em>, <em>NO</em>. But at the bottom, on the north side, someone had drawn a little doorway in the rock — and from it a dotted line wound up and up <em>inside</em> the mountain, through caves drawn like bubbles, all the way to the summit.",
+      "Beside the doorway was written: <em>THE SINGING WAY. LISTEN, AND IT WILL LET YOU THROUGH.</em>",
+      "“First,” said Granny Thistledown, pointing with a knitting needle, “you have to cross the frozen gorge. Old ice bridge. Very tricky. The stones only hold if you step on them in the right order.”",
+      "“What's the right order?” asked Pipkin.",
+      "“That,” said Granny, “is what makes it tricky.”"
+    ],
+    choices: [{ t: "Sleep by the fire, then set out at dawn", to: "c4_gorge" }]
+  },
+
+  c4_gorge: {
+    art: "🧊",
+    text: [
+      "In the morning the storm had blown itself out, and the whole world sparkled.",
+      "The frozen gorge was a long crack in the earth, so deep you couldn't see the bottom, only blue going down into darker blue. Across it ran a line of flat, round ice stones, floating in the air like stepping stones in a river that wasn't there.",
+      "As you came near, the stones began to glow, one after another — a pattern, flickering and fading.",
+      "“It's showing us the way,” whispered Pipkin. “Watch carefully. Watch very, very carefully. I'm going to close my eyes now.”"
+    ],
+    puzzle: {
+      kind: "sequence",
+      q: "Watch the ice stones light up. Then tap them in the same order to cross!",
+      tiles: ["❄️", "💎", "⭐", "🌙"],
+      seq: [0, 2, 1, 3, 2],
+      start: 3,
+      hint: "Say the pictures out loud as they light up — it's easier to remember a little song than a pattern.",
+      right: "The last stone rang like a glass bell, and you trotted across the gorge with the whole bridge humming under your hooves. Pipkin opened one eye at the far side. “Are we dead?” “No.” “Oh good.”",
+      wrong: "The stone wobbled — just a wobble — and slid you gently back to the start. Ice bridges are fussy, not mean. Watch again.",
+      to: "c4_aurora"
+    }
+  },
+
+  c4_aurora: {
+    art: "🌌",
+    give: { cosmetics: ["mane_aurora", "wings_aurora"], badges: ["b_memory"] },
+    text: [
+      "That night, at the foot of the mountain, the sky caught fire.",
+      "Not real fire. Ribbons of green and pink and violet light came rippling across the dark, folding and unfolding like curtains in a wind, so huge and so quiet that you forgot to breathe.",
+      "“The Sky Lights,” said Pipkin, very softly. “Gran said they're the Moonwell's leftovers. Light that spilled out over the top, a long time ago, and never found its way back down.”",
+      "The ribbons came lower. And lower. And then — for one astonishing moment — they swirled down and wrapped around you, through your mane, along your back, and where they touched you, the colours <em>stayed</em>.",
+      "You looked down at yourself, glowing green and pink and violet in the dark, and laughed, and the sky rippled as if it was laughing too."
+    ],
+    choices: [{ t: "Find the Singing Way", to: "c4_end" }]
+  },
+
+  c4_end: {
+    art: "🏔️",
+    endsChapter: "ch4",
+    text: [
+      "It took you until midnight to find it: a tall, narrow crack in the north face of the mountain, exactly where the map said it would be.",
+      "As you came close, a sound drifted out of it. Not wind. Not water. A long, soft, shivering hum, like a hundred glasses being played with wet fingers.",
+      "The mountain was <em>singing</em>.",
+      "Pipkin looked into the dark crack. Then he looked at you. Then he took a very deep breath.",
+      "“Caves,” he said. “Of course it's caves. It was always going to be caves.” And he walked in first.",
+      "<strong>— End of Chapter Four —</strong>"
+    ],
+    choices: [{ t: "💎 Begin Chapter Five", to: "c5_mouth" }]
+  }
+
+  }
+},
+
+/* ============================================================
+   CHAPTER FIVE — THE SINGING CAVES
+   ============================================================ */
+{
+  id: "ch5",
+  emoji: "💎",
+  title: "The Singing Caves",
+  subtitle: "Where every echo answers back",
+  requires: "ch4",
+  startNode: "c5_mouth",
+  nodes: {
+
+  c5_mouth: {
+    art: "🕯️",
+    text: [
+      "Inside the mountain, it was dark. Not ordinary dark. Old dark — the kind that has never once been disturbed.",
+      "You lit your horn, and the dark backed away a few steps, politely, and you saw where you were: a tunnel lined with crystals. Thousands of them, pale and pointed, growing out of the walls like frozen grass.",
+      "Every time your light touched one, it hummed.",
+      { req: { treasure: "t_mushroom" }, t: "In your pack, the Lantern Mushroom suddenly blazed bright as a candle. You looked at Pipkin. Pipkin looked at the ceiling and whistled. “Handy,” you said. “Slightly nosy,” he muttered." },
+      { req: { treasure: "t_pebble" }, t: "And the Singing Pebble in your pocket began to hum along with them — one small grey voice in a choir of crystal — as if it had been waiting its whole life to find the rest of its song." },
+      "You took a step. The crystals sang a little louder. You took another. Louder still.",
+      "The mountain was listening to you walk."
+    ],
+    choices: [{ t: "Call out “Hello?”", to: "c5_echo" }]
+  },
+
+  c5_echo: {
+    art: "🗣️",
+    text: [
+      "“Hello?” you called.",
+      "<em>Hello,</em> said the cave. <em>Hello. Hello.</em>",
+      "And then, in a small, bright, completely different voice: <em>“Hurry.”</em>",
+      "You stopped dead. You knew that voice. You had heard it once before, a whole lifetime ago, across the grey water of the stream on the very first morning.",
+      "Something floated out of the crystals. It was about the size of a soap bubble and about as see-through, and it shimmered whenever anyone spoke, like a puddle when you drop a pebble in.",
+      "“Hurry,” it said again, in that same small voice, and bobbed in the air in front of your nose, looking extremely pleased with itself."
+    ],
+    choices: [
+      { t: "💗 “It was you! Thank you for warning me.”", to: "c5_ollo_kind", trait: "kind" },
+      { t: "🧠 “You can only repeat things… plus one word of your own?”", to: "c5_ollo_clever", trait: "clever" },
+      { t: "👀 “What ARE you?”", to: "c5_ollo_curious", trait: "curious" }
+    ]
+  },
+
+  c5_ollo_kind: {
+    art: "🫧",
+    text: [
+      "“It was you,” you said. “At the stream. You told me to hurry. Thank you for warning me.”",
+      "The bubble-creature went pink. Then gold. Then a very happy shade of turquoise.",
+      "<em>“Thank you,”</em> it repeated, in your exact voice, and then added in its own: <em>“Friend.”</em>",
+      "Pipkin leaned over and whispered, “I think that means you're friends now.”",
+      "<em>“Friends now,”</em> agreed the bubble, and bounced off your horn on purpose, twice, just because it could."
+    ],
+    choices: [{ t: "“What's your name?”", to: "c5_ollo" }]
+  },
+
+  c5_ollo_clever: {
+    art: "🫧",
+    text: [
+      "You thought about it. At the stream, the echo had said your own word back — <em>hello</em> — and then one extra word that wasn't yours.",
+      "“You can only say things you've heard,” you said slowly. “But you get to add one word of your own at the end. Is that right?”",
+      "The bubble spun around three times, delighted. <em>“Is that right,”</em> it said, in your voice. Then, in its own: <em>“Yes!”</em>",
+      "“That must make talking very difficult,” you said.",
+      "<em>“Very difficult,”</em> it agreed, in your voice. And then, in its own, softly: <em>“Lonely.”</em>"
+    ],
+    choices: [{ t: "“Then I'll talk lots. What's your name?”", to: "c5_ollo", trait: "kind" }]
+  },
+
+  c5_ollo_curious: {
+    art: "🫧",
+    text: [
+      "“What <em>are</em> you?” you asked.",
+      "The bubble thought hard. You could see it thinking: it went cloudy in the middle. Then it began to answer, using borrowed bits of other people's voices like a patchwork quilt.",
+      "In a frog's voice: <em>“I live in the—”</em> In a hare's voice: <em>“—caves and the—”</em> In a voice that sounded exactly like running water: <em>“—streams, all the way—”</em> In Pipkin's voice: <em>“—to the meadow.”</em>",
+      "And then, in its own small voice: <em>“Echo.”</em>",
+      "“You're an echo,” said Pipkin, amazed. “An actual echo. A creature echo. I didn't know echoes were <em>people</em>.”",
+      "<em>“Echoes were people,”</em> said the echo, in Pipkin's voice, and then in its own: <em>“Obviously.”</em>"
+    ],
+    choices: [{ t: "“Do you have a name?”", to: "c5_ollo" }]
+  },
+
+  c5_ollo: {
+    art: "🫧",
+    give: { flags: { metOllo: true }, treasures: ["t_echo"] },
+    text: [
+      "It took a while to work out — echoes can't just <em>say</em> their names — but in the end, by making Pipkin say “hollow” over and over until the echo stopped him halfway, you learned that its name was Ollo.",
+      "Ollo had lived in the Singing Caves forever. He travelled through water — through underground streams and rivers, all the way down to Everbloom Meadow — riding along inside the sound of it.",
+      "And when the light went out of the water, he had felt it. He'd tried to warn someone. He'd tried for days. You were the only one who heard.",
+      "“Will you show us the way up?” you asked.",
+      "Before you set off, he pushed a little crystal into your hoof — a clear one, with a tiny bubble of sound trapped inside it. You whispered “thank you” into it, and it whispered back: <em>“thank you... friend.”</em>",
+      "<em>“The way up,”</em> said Ollo, in your voice, and zipped off down the tunnel ahead of you, singing every crystal he passed, so that the cave lit up in a long, ringing path of sound."
+    ],
+    choices: [{ t: "Follow the singing", to: "c5_fork" }]
+  },
+
+  c5_fork: {
+    art: "🪧",
+    text: [
+      "The tunnel split three ways. At each opening stood an old wooden sign, painted in neat white letters.",
+      "LEFT: <em>THIS WAY UP. HONEST. A VERY GOOD WAY. NO BATS.</em>",
+      "MIDDLE: <em>DEFINITELY NOT THIS WAY.</em>",
+      "RIGHT: <em>THE MIDDLE SIGN IS TELLING THE TRUTH.</em>",
+      "Ollo bobbed in front of the signs, flickering uncertainly. Even an echo can't echo a sign.",
+      "“Somebody,” said Pipkin darkly, “has been having fun with paint.”"
+    ],
+    choices: [
+      { t: "🔍 Look at the signs through the Truthglass", to: "c5_truth", req: { treasure: "t_lens" }, trait: "clever" },
+      { t: "⬅️ Trust the left sign (it says HONEST)", to: "c5_bats", req: { notFlag: "sawBats" } },
+      { t: "⬆️ Take the middle tunnel anyway", to: "c5_lake", trait: "brave" },
+      { t: "➡️ Take the right tunnel", to: "c5_puddle", req: { notFlag: "sawPuddle" }, trait: "curious" }
+    ]
+  },
+
+  c5_truth: {
+    art: "🟣",
+    give: { flags: { usedTruth: true }, badges: ["b_truth"] },
+    text: [
+      "You held up the mole's Truthglass and looked at the signs through it.",
+      "The left sign — <em>THIS WAY UP. HONEST.</em> — went purple from top to bottom. So purple it was practically shouting.",
+      "The right sign went purple too. A smug sort of purple.",
+      "The middle sign — <em>DEFINITELY NOT THIS WAY</em> — stayed perfectly, plainly white.",
+      "“So the middle sign is telling the truth,” said Pipkin, “and the middle sign says not to go in the middle.” He frowned. “Wait.”",
+      "You turned the glass round and looked at the middle sign again, very carefully. Down in the corner, in tiny letters, someone had added: <em>(unless you want to get to the top.)</em>",
+      "“Somebody,” said Pipkin, “is <em>very</em> pleased with themselves.”"
+    ],
+    choices: [{ t: "Go up the middle", to: "c5_lake" }]
+  },
+
+  c5_bats: {
+    art: "🦇",
+    give: { flags: { sawBats: true }, treasures: ["t_batcard"] },
+    text: [
+      "The left tunnel went down, not up. Then it went down some more. Then it opened into a huge, warm, dark room, and the ceiling was absolutely covered in bats.",
+      "Hundreds of them. Hanging upside down. Fast asleep.",
+      "“No bats,” whispered Pipkin furiously. “The sign said NO BATS.”",
+      "One bat opened one eye. “Oh dear,” she whispered back. “Did the sign say that again? It's those cave sprites. They think it's hilarious. Every week. Up the middle, dear — it's always up the middle.”",
+      "Then, because bats are terribly polite, she handed you a small card. It said THANK YOU FOR VISITING in neat writing. It was upside down. Everything bats write is upside down.",
+      "You tiptoed out backwards, one hoof at a time, while three hundred bats snored like tiny kettles."
+    ],
+    choices: [{ t: "Tiptoe back to the signs", to: "c5_fork" }]
+  },
+
+  c5_puddle: {
+    art: "💦",
+    give: { flags: { sawPuddle: true } },
+    text: [
+      "The right tunnel went exactly four steps and stopped at a wall.",
+      "There was a puddle on the floor in front of it. In the puddle, written in pebbles, were the words: <em>HA HA.</em>",
+      "Somewhere in the walls you heard a tiny giggle, and then another, like water dripping, and then a lot of shushing.",
+      "Ollo flew right up to the wall and said, in a voice borrowed from Granny Thistledown, <em>“Shame on you,”</em> and then in his own voice, <em>“Sprites.”</em>",
+      "The giggling stopped. Somebody said “sorry” in a voice like a dripping tap.",
+      "“Well,” said Pipkin, turning around. “At least we've ruled it out.”"
+    ],
+    choices: [{ t: "Go back to the signs", to: "c5_fork" }]
+  },
+
+  c5_lake: {
+    art: "🛶",
+    text: [
+      "The middle tunnel climbed and climbed, and then opened out onto the shore of an underground lake.",
+      "The water was black and still as a mirror. Above it, the cave roof was hung with crystals as long as trees, each one glowing its own soft colour — red, gold, blue and green.",
+      "Tied to a post at the edge was a boat shaped like a leaf, with no oars at all.",
+      "Ollo zipped up to the crystals and sang a single note. A crystal answered. Then another. And the leaf-boat drifted out a little way onto the water, all by itself — and stopped.",
+      "<em>“The song,”</em> said Ollo, in your voice. And then in his own: <em>“Together.”</em>",
+      "He wanted you to sing it with the crystals. To play it back, note for note."
+    ],
+    puzzle: {
+      kind: "sequence",
+      q: "Ollo plays the crystal song. Play it back, note for note, to carry the boat across!",
+      tiles: ["🔴", "🟡", "🔵", "🟢"],
+      seq: [1, 3, 0, 2, 3, 1],
+      start: 3,
+      hint: "Hum along while the crystals play. Your ears can remember a tune even when your eyes forget the colours.",
+      right: "The last crystal rang out, and the whole cave sang the song back to you at once — and the leaf-boat glided across the black water as smooth as a swan, with Ollo riding on the front like a tiny shining figurehead.",
+      wrong: "One crystal hummed the wrong note, and the boat bobbed and drifted gently back to shore. Nothing bad. Ollo plays it again, patiently.",
+      to: "c5_far"
+    }
+  },
+
+  c5_far: {
+    art: "🏛️",
+    give: { cosmetics: ["horn_crystal2"] },
+    text: [
+      "On the far shore was a room that someone had made.",
+      "It was round, with a smooth floor and a high domed ceiling, and every inch of the walls was carved with pictures — very old pictures, worn soft at the edges.",
+      "They told a story, going round the room. A mountain. A well at the top. A unicorn, standing beside it, lowering a shining stone into the water. Light pouring out of the well, running down the mountain, across hills, through woods, into a meadow with a stream.",
+      "“The first Keeper,” you whispered.",
+      "There was one more picture, right at the end, so small you nearly missed it. It showed the bottom of the well, deep underneath the shining stone. And down there, curled up all alone, was a shape. No eyes. No face. Just a soft dark shape, curled up small.",
+      "Under it, the carvers had written a riddle."
+    ],
+    puzzle: {
+      q: "“The more light there is, the more of me you'll see.<br>But put out every light — and there's no more of me.<br><br>What am I?”",
+      options: ["A candle", "A shadow", "A mirror", "A ghost"],
+      answer: 1,
+      hint: "Stand next to a lamp and look at the floor. Now turn the lamp off. What disappeared?",
+      right: "The carving of the curled-up shape seemed to soften as you said it. You stood there for a long moment, with the crystals humming, thinking about a shadow at the bottom of a well, all on its own for a thousand years.",
+      wrong: "The crystals hummed a small, thoughtful note. Riddles are patient. Have another go.",
+      to: "c5_chest"
+    }
+  },
+
+  c5_chest: {
+    art: "📦",
+    text: [
+      "Beside the last carving, set into the floor, was a little stone box with a lid. On the lid was a lock, and the lock was shaped like a five-pointed star.",
+      "Beyond it, a narrow stair spiralled up into the dark.",
+      { req: { treasure: "t_key" }, t: "You knew that shape. You had carried a key shaped exactly like it all the way from the Whispering Woods." },
+      "From somewhere far above, the crystals sang one long, low note — and then went quiet, as if they were holding their breath."
+    ],
+    choices: [
+      { t: "🗝️ Try the star key in the lock", to: "c5_locket", req: { treasure: "t_key" } },
+      { t: "🪜 Climb the spiral stair", to: "c5_stair" }
+    ]
+  },
+
+  c5_locket: {
+    art: "🗝️",
+    give: { treasures: ["t_locket"], badges: ["b_keymaster"] },
+    text: [
+      "The star key slid in as smoothly as it had slid into the great door in the woods.",
+      "<em>Click.</em>",
+      "“It's a <em>Keeper's</em> key,” you breathed. “It was always a Keeper's key. That's why it was so old.”",
+      "Inside the box, on a bed of soft grey moss, lay a silver locket shaped like a crescent moon. When you opened it, there was no picture inside. Just a tiny mirror.",
+      "You looked into it and saw yourself — your face, your glowing horn — and you understood, all at once, the way you sometimes understand a dream, that it had been waiting for the <em>next</em> Keeper. And that the next Keeper was you.",
+      "Pipkin looked into the mirror over your shoulder. “I look worried,” he said. “Good. Accurate.”"
+    ],
+    choices: [{ t: "Climb the spiral stair", to: "c5_stair" }]
+  },
+
+  c5_stair: {
+    art: "🪜",
+    text: [
+      "The stair went up and around, up and around, up and around, until you lost count of the steps and then lost count of the times you'd lost count.",
+      "Pipkin's legs gave out somewhere around the middle. You let him ride on your back, and he fell asleep there, snoring softly into your mane.",
+      { req: { treasure: "t_moonberry" }, t: "When you got hungry, you ate the last of the moonberries from the grove, and woke Pipkin just long enough to share them. They lit up your mouths from the inside, so that for a while you were both glowing faintly blue, like a pair of very determined lanterns." },
+      "Ollo went ahead of you, singing the crystals so you could see where to put your hooves. Every few minutes he would come back and say <em>“Nearly!”</em> in his own little voice. He was lying, but very kindly.",
+      "And then, at last, there was cold air on your face. Real air. Outside air.",
+      "And a door, made of nothing but starlight."
+    ],
+    choices: [{ t: "Step out at the top of the world", to: "c5_end" }]
+  },
+
+  c5_end: {
+    art: "🌑",
+    endsChapter: "ch5",
+    text: [
+      "You came out on the very summit of Mount Moonwell, in the middle of the night, higher than you had ever been in your whole life.",
+      "The stars were enormous. The cold was so sharp it sparkled. The whole world lay spread out below you — the Frostfern Hills, the dark woods, and far, far away, a tiny grey thread that was your stream.",
+      "In front of you stood a well. A round stone well, old and simple, with no roof and no bucket. It should have been the brightest thing in the sky. It was dark all the way down.",
+      "And curled around it — wrapped around the well three times like a sleeping cat around a teapot — was the shape.",
+      "It was huge. It was soft and dark like the inside of a closed eye. And deep in the middle of it, very faint, something was glowing, like a heart.",
+      "Then two pale lights opened in the dark, and looked at you.",
+      "<strong>— End of Chapter Five —</strong>"
+    ],
+    choices: [{ t: "🌑 Begin Chapter Six", to: "c6_meet" }]
+  }
+
+  }
+},
+
+/* ============================================================
+   CHAPTER SIX — THE SHADOW ON THE MOUNTAIN
+   No fight. The "monster" is the Moonwell's own shadow, and
+   every way through ends in understanding, not winning.
+   ============================================================ */
+{
+  id: "ch6",
+  emoji: "🌑",
+  title: "The Shadow on the Mountain",
+  subtitle: "At the top of the world",
+  requires: "ch5",
+  startNode: "c6_meet",
+  nodes: {
+
+  c6_meet: {
+    art: "👁️",
+    text: [
+      "The shape lifted its head. Or something like a head. It was hard to tell where any of it began or ended — it was the colour of the space between stars, and it moved the way smoke moves when nobody is blowing on it.",
+      "Pipkin had gone completely still on your back. Ollo hid behind your horn.",
+      "The two pale lights blinked, slowly.",
+      "And then the shape spoke, and its voice was nothing like you expected. It was not huge, or deep, or scary. It was small. It was the smallest voice you had heard on the whole journey.",
+      "<em>“Please,”</em> it said. <em>“Please don't make me go back down.”</em>"
+    ],
+    choices: [
+      { t: "🦁 Walk right up to it, so it knows you're not afraid", to: "c6_brave", trait: "brave" },
+      { t: "💗 Lie down in the snow, so you're smaller than it is", to: "c6_kind", trait: "kind" },
+      { t: "🧠 Think about everything you've learned", to: "c6_clever", trait: "clever" },
+      { t: "👀 “What's your name?”", to: "c6_curious", trait: "curious" }
+    ]
+  },
+
+  c6_brave: {
+    art: "🦄",
+    text: [
+      "Your legs were shaking. You walked forward anyway, one step, two steps, ten, until you were close enough to touch it.",
+      "Close up, the dark was cold, but not cruel. Like a shady spot on a hot day.",
+      "“I'm not afraid of you,” you said, and it was <em>almost</em> true, which was good enough.",
+      "The shape drew back a little, amazed. <em>“Everyone is afraid of me,”</em> it said. <em>“The bats. The hares. The little one who ran away last winter. They hear me breathing in the dark and they run.”</em>",
+      "“I nearly ran,” you admitted. “But I wanted to hear what you had to say first.”"
+    ],
+    choices: [{ t: "“So tell me.”", to: "c6_story" }]
+  },
+
+  c6_kind: {
+    art: "❄️",
+    text: [
+      "You lay down in the snow. Slowly. Until your chin was on your hooves and you were looking <em>up</em> at it instead of down.",
+      "Pipkin climbed off your back and, after a moment of thinking very hard about it, lay down too.",
+      "The shape went very quiet.",
+      "<em>“Why did you do that?”</em> it whispered.",
+      "“You sounded frightened,” you said. “When I'm frightened, I don't like it when big things stand over me.”",
+      "The dark rippled, all the way along its huge, soft body, the way a cat ripples when you stroke it the right way. <em>“Nobody,”</em> it said, <em>“has ever been gentle with me before.”</em>"
+    ],
+    choices: [{ t: "“Will you tell me what happened?”", to: "c6_story" }]
+  },
+
+  c6_clever: {
+    art: "🧠",
+    text: [
+      "You stood very still and let all the pieces drift together in your head.",
+      "The carving at the bottom of the well. The riddle: <em>the more light, the more of me.</em>",
+      { req: { flag: "knowsGloam" }, t: "Bartholomew's words: <em>something slipped down into the dark at the bottom of the well, just as the light came pouring out of the top.</em> <em>That thing was shy.</em>" },
+      "The light in the middle of it, glowing faint, like a heart.",
+      "“You're the Moonwell's shadow,” you said slowly. “Every light makes a shadow. The brighter the light, the darker the shadow. And the Moonwell is the brightest light in the world.”",
+      "The two pale lights went very wide.",
+      "<em>“No one has ever worked that out,”</em> it said. <em>“Not in a thousand years.”</em>"
+    ],
+    choices: [{ t: "“Tell me the rest.”", to: "c6_story" }]
+  },
+
+  c6_curious: {
+    art: "❓",
+    text: [
+      "“What's your name?” you asked.",
+      "The shape went so still it was like looking at a hole in the night.",
+      "<em>“I don't have one,”</em> it said at last. <em>“Nobody ever asked. You need someone to ask, to have a name.”</em>",
+      "“Well, I'm asking,” you said.",
+      "It thought about that for a long time. The stars wheeled slowly overhead.",
+      "<em>“The hares call this time of evening the gloaming,”</em> it said shyly. <em>“The in-between time. Not day and not night. I always liked that word. I used to hear it, all the way down in the dark.”</em>",
+      "“Gloam,” said Pipkin, from your back. “What about Gloam?”",
+      "<em>“Gloam,”</em> said the shape, trying it out. And then, very quietly, as if it might break: <em>“Yes. I would like that.”</em>"
+    ],
+    choices: [{ t: "“Gloam — what happened?”", to: "c6_story", set: { namedGloam: true } }]
+  },
+
+  c6_story: {
+    art: "🌑",
+    give: { flags: { heardGloam: true } },
+    text: [
+      "And so it told you.",
+      "It was the Moonwell's shadow. Every light makes a shadow, and the Moonwell's light was so bright that its shadow had nowhere to go — except down. Down to the very bottom of the well, under the shining Moonstone, where it had lived for a thousand years.",
+      "It had never seen the sky. It had only heard about it — through the water, through the stone, through the songs that drifted down from the world above. The hares. The whales. The frogs in the market. Rain.",
+      "<em>“Then one night I pushed the stone,”</em> said the shadow. <em>“Just a little. Just to look. And it came out, and I came out, and I saw — oh. I saw the </em>stars<em>.”</em>",
+      "Its whole body shivered, remembering.",
+      "<em>“And then everything went dark. The rivers. The grass. All of it. And I knew it was my fault. But if I put the stone back, I go back down. Forever. And I'm so </em>tired<em> of the dark.”</em>",
+      "Deep inside it, the Moonstone glowed — fainter than before. Colder.",
+      "Behind you, very softly, your Hush Bell rang. A Hush Bell rings for anyone who needs, more than anything, to be heard."
+    ],
+    choices: [
+      { t: "📜 Read Bramblewick's poem out loud", to: "c6_poem", req: { treasure: "t_poem" } },
+      { t: "💗 “What do you want? What do you really want?”", to: "c6_want", trait: "kind" },
+      { t: "🧠 “What if there's a way for BOTH of you?”", to: "c6_want", trait: "clever" }
+    ]
+  },
+
+  c6_poem: {
+    art: "📜",
+    give: { badges: ["b_poet"], flags: { readPoem: true } },
+    text: [
+      "You didn't know why. It just felt like the right moment. You took out Bramblewick's poem — the page he'd torn out and pressed into your hoof in the Whispering Woods — and read it aloud, into the cold, under the stars.",
+      "It was about a mountain. You hadn't noticed that before. A mountain with a well of light, and the light pouring out, and everyone below it warm and glad.",
+      "Eight lines. Eight lines that rhymed.",
+      "And the ninth line, the one that had haunted Bramblewick for eleven years, the one that wouldn't rhyme no matter what he did:",
+      "<em>“And nobody, ever, thought to ask the dark.”</em>",
+      "You stopped. The ninth line hadn't been wrong at all. It didn't rhyme because it wasn't finished. It was a <em>question</em> — one that had been waiting for somebody to come all this way and actually ask it.",
+      "So you did."
+    ],
+    choices: [{ t: "“What do you want?”", to: "c6_want" }]
+  },
+
+  c6_want: {
+    art: "🌌",
+    text: [
+      "<em>“What do I want?”</em> said the shadow, as though nobody had ever put those words together before.",
+      "It looked up. You looked up with it.",
+      "The sky above Mount Moonwell was the clearest sky in the world. Without the well's light drowning them out, there were more stars than you had ever seen — thousands upon thousands, in rivers and clouds and sprinkles, so many that the dark between them looked dusty with light.",
+      "<em>“I want to see this,”</em> said the shadow. <em>“Not always. I know the light has to come back. Everyone needs it. Just — sometimes.”</em>",
+      "It went quiet. Then, shyly: <em>“The frogs sing about pictures in the stars. I never understood what they meant. I've only been looking for a few nights, and I can't find a single one.”</em>",
+      "Pipkin sat up very straight on your back. “Oh! I can show you one,” he said. “Gran showed me. There's one that looks like a hedgehog.”",
+      "“There is <em>not</em>,” you said.",
+      "“There <em>is</em>,” said Pipkin. “Gran called them constellations — pictures made of stars. Look. Start at the bright one.”"
+    ],
+    puzzle: {
+      kind: "stars",
+      q: "Help Pipkin show the shadow a star-picture! Tap the stars in order, starting at number 1.",
+      points: [[12,68],[15,53],[25,39],[39,29],[55,25],[69,29],[79,39],[93,55],[81,63],[61,69],[35,71]],
+      close: true,
+      extra: [[[15,53],[6.4,50.3]],[[20.0,46.0],[12.3,41.4]],[[25,39],[18.6,32.6]],[[32.0,34.0],[27.4,26.3]],[[39,29],[36.3,20.4]],[[47.0,27.0],[46.3,18.0]],[[55,25],[56.1,16.1]],[[62.0,27.0],[64.8,18.4]],[[69,29],[73.3,21.1]],[[74.0,34.0],[79.6,27.0]],[[35,71],[34,80]],[[61,69],[62,78]]],
+      eye: [82, 47],
+      hint: "Look for the small number next to each star. After 1 comes 2 — the next one along.",
+      right: "The last line joined up — and there, hanging in the sky above Mount Moonwell, was a hedgehog. A round little star-hedgehog with a pointy little snout and a back full of spiky star-spines, as clear as anything. Pipkin was so proud he had to lie down. And the shadow made a sound you had never heard before: a small, astonished laugh.",
+      to: "c6_idea"
+    }
+  },
+
+  c6_idea: {
+    art: "💡",
+    give: { badges: ["b_stars"] },
+    text: [
+      "The shadow could not stop looking at the star-hedgehog. Then it found another picture all by itself (it said it was a teapot; it was not a teapot; nobody said so).",
+      "And as you watched it — this enormous, lonely, gentle thing, finding pictures in the sky for the very first time — an idea arrived in your head all at once, like a door opening.",
+      "“The light doesn't have to shine <em>every</em> night,” you said.",
+      "Everyone looked at you. Even Ollo.",
+      "“What if the Moonwell rests one night a month? Just one. On that night, you come up and see the stars, and fly wherever you like. And every other night, the light comes back, and runs down the mountain, and everyone's warm and glad.”",
+      "“And everyone down below,” said Pipkin slowly, “would look up on that one night and see the moon go dark, and they'd know.”",
+      "“They'd know it was your night,” you said to the shadow. “Your turn.”",
+      "The shadow did not say anything. But it began, very slowly, to uncurl from around the well."
+    ],
+    choices: [{ t: "Wait", to: "c6_stone" }]
+  },
+
+  c6_stone: {
+    art: "🤍",
+    text: [
+      "The shadow unwound itself from the well, one long soft loop at a time.",
+      "And then, from deep inside itself — very carefully, the way you'd carry something you loved — it brought out the Moonstone.",
+      "It was the size of an apple, round and pearly, and it was so cold now that frost had grown all over it in tiny white feathers. Its light was barely a flicker. Like a candle at the very end of its wick.",
+      "<em>“One night a month,”</em> the shadow said. <em>“Promise?”</em>",
+      "“I promise,” you said. “And I'll come up and visit. And I'll tell everyone your name.”",
+      { req: { flag: "namedGloam" }, t: "<em>“Gloam,”</em> it said, and you could hear that it was smiling, though it had no mouth to smile with. <em>“My name is Gloam.”</em>" },
+      { req: { notFlag: "namedGloam" }, t: "<em>“I don't have a name,”</em> it said. “You do now,” said Pipkin firmly. “Gloam. The hares say the gloaming is the in-between time, not day and not night. That's you. I've decided.” And the shadow rippled all over, the way a cat does, with pure happiness." },
+      "It set the Moonstone down in the snow in front of your hooves. And then it waited, to see what you would do."
+    ],
+    choices: [
+      { t: "💧 Give the well its first drop — the Everdew Drop", to: "c6_dew", req: { treasure: "t_dewdrop" } },
+      { t: "🦄 Touch the stone with your horn", to: "c6_horn" }
+    ]
+  },
+
+  c6_dew: {
+    art: "💧",
+    give: { flags: { usedDew: true }, badges: ["b_firstdrop"] },
+    text: [
+      "You remembered the dewdrop. The one that had rolled off a reed and onto your nose on the very first morning, humming, and had wanted so badly to come with you.",
+      "Now you knew why.",
+      "You took it out, and it sat on your hoof, humming its low note — the very same note your horn hummed, the very same note the Moonstone was trying to hum, faint and frozen.",
+      "You let it fall into the well.",
+      "It dropped a long, long way. And then, from far below, you heard a tiny <em>plink</em> — and the whole well filled up with a sound like a breath being let out after a thousand years.",
+      "The frost on the Moonstone melted all at once."
+    ],
+    choices: [{ t: "Lift the stone into the well", to: "c6_light" }]
+  },
+
+  c6_horn: {
+    art: "🦄",
+    text: [
+      "You bent your head and touched the very tip of your horn to the frozen Moonstone.",
+      "It was so cold that it hurt. You held it there anyway.",
+      "And you understood, finally, why your horn had woken up on the very same morning the light went out. It wasn't a coincidence. The turtle had been right. It was an <em>appointment</em>. When the stone came out, its light had to go somewhere — and a little of it had gone into you.",
+      "So you gave it back.",
+      "Light ran out of your horn and into the stone like warm water into a cold bath. The frost melted all at once. The stone began to glow — then shine — then <em>blaze</em>."
+    ],
+    choices: [{ t: "Lift the stone into the well", to: "c6_light" }]
+  },
+
+  c6_light: {
+    art: "✨",
+    give: { treasures: ["t_shadow"], cosmetics: ["coat_moon", "neck_gloam"] },
+    text: [
+      "You lifted the Moonstone in your teeth and dropped it into the Moonwell.",
+      "For one heartbeat, nothing.",
+      "Then the light came.",
+      "It came up out of the well like a fountain — white and silver and gold — straight up into the sky, so bright the stars blinked. And then it spilled over the top of the well and began to <em>run</em>. Down the mountain. Through the Singing Caves, where every crystal at once burst into song. Out across the snow, where the hares came tumbling out of their warren to cheer. Through the Whispering Woods. Over the Cloud Market, where four hundred lanterns blazed back to life.",
+      "All the way down, down, down, to a small grey stream in a meadow far away — which flickered, and sparkled, and <em>shimmered</em>.",
+      "Ollo went streaking off down the mountain inside the light, singing at the top of his voice.",
+      "And the shadow — Gloam — leaned close one last time before it sank down to rest. It laid something in front of you: a small, soft scrap of darkness, folded up like a handkerchief.",
+      "<em>“For when the night feels too big,”</em> it whispered. <em>“A bit of me. It keeps you company. Not a nightlight. A night-friend.”</em>",
+      "Then it slipped down into the well, into the glow, and you heard it, from far away, sigh like someone settling into a warm bed. Not sad. Just waiting for its turn."
+    ],
+    choices: [{ t: "Stand on top of the world and watch the light run home", to: "c6_end" }]
+  },
+
+  c6_end: {
+    art: "🌕",
+    endsChapter: "ch6",
+    text: [
+      "You stood at the top of Mount Moonwell with the light pouring past your hooves, and Pipkin on your back, and the stars still bright above you, and you looked down at the whole shining world.",
+      "Your horn was glowing again. Softer than before, but steadier. Like a lamp in a window, waiting for someone to come home.",
+      "“We did it,” said Pipkin, in a small, amazed voice. “We actually — I can't believe — we <em>did</em> it.”",
+      "“<em>You</em> did it,” you said. “You found the star-hedgehog.”",
+      "Pipkin thought about this for a long time.",
+      "“Yes,” he said finally. “Yes, I did, didn't I.” And then he fell asleep, right there on your back, the way you do when you have been brave for far too long.",
+      "<strong>— End of Chapter Six —</strong>"
+    ],
+    choices: [{ t: "🌅 Begin the final chapter", to: "c7_dawn" }]
+  }
+
+  }
+},
+
+/* ============================================================
+   CHAPTER SEVEN — THE MORNING THE LIGHT CAME HOME
+   The victory lap. Almost every friend and treasure from the
+   whole story comes back here, so her earlier choices pay off.
+   ============================================================ */
+{
+  id: "ch7",
+  emoji: "🌅",
+  title: "The Morning the Light Came Home",
+  subtitle: "Everyone you met, all in one place",
+  requires: "ch6",
+  startNode: "c7_dawn",
+  nodes: {
+
+  c7_dawn: {
+    art: "🌄",
+    text: [
+      "The sun came up over the top of the world, pink and gold, and found you still standing there.",
+      "The Moonwell glowed softly beside you, quiet and content. Far below, the light was still running down the mountain, making the snow sparkle.",
+      "Pipkin woke up, yawned, looked over the edge of the summit, and said, “Oh. Oh no. How do we get <em>down</em>?”",
+      "It was an excellent question."
+    ],
+    choices: [
+      { t: "🪽 Spread your wings and fly", to: "c7_fly", trait: "brave" },
+      { t: "🎶 Hold the whale-song shell up to the wind", to: "c7_whale", req: { treasure: "t_shell" }, trait: "kind" },
+      { t: "🛷 Slide all the way down on your tummy", to: "c7_slide", trait: "curious" }
+    ]
+  },
+
+  c7_fly: {
+    art: "🪽",
+    give: { cosmetics: ["wings_star"] },
+    text: [
+      "You had wings now. You weren't completely sure when that had happened. Somewhere between a star-shaped key and a sky full of colours, they had simply become a part of you.",
+      "You had never actually flown with them. Not really. Not from the top of a mountain.",
+      "“Hold on,” you told Pipkin.",
+      "“I am ALREADY holding on,” said Pipkin.",
+      "You ran three steps and jumped off the top of the world.",
+      "For one terrible second you dropped like a stone — and then your wings caught the morning wind, and swept, and <em>lifted</em>, and you were flying. Really flying. Swooping down the mountainside with the light, and the light seemed to stick to your feathers, until they were shining like starlight.",
+      "Pipkin screamed the whole way down. Later he said it was a happy scream. It was mostly a happy scream."
+    ],
+    choices: [{ t: "Swoop down toward the hills", to: "c7_hills" }]
+  },
+
+  c7_whale: {
+    art: "🐋",
+    give: { cosmetics: ["aura_moon"] },
+    text: [
+      "You held up the spiral shell, and the wind blew across the top of it, and it sang. It sang your silly goat song, slow and deep and enormous.",
+      "From somewhere far away, a much bigger voice sang it back.",
+      "Bartholomew came rising up over the edge of the mountain like a sunrise made of cloud, beaming all over his huge soft face. “I heard you!” he boomed. “Didn't think the mountain wind would mind <em>today</em>. Today, nobody minds anything.”",
+      "You climbed aboard, and the whale swam out over the edge of the world, and moonlight-silver sparkles from the well drifted after you and tangled in your mane like tiny moons.",
+      "“This,” said Pipkin, lying flat on his back on the whale, “is much better than walking.”"
+    ],
+    choices: [{ t: "Glide down toward the hills", to: "c7_hills" }]
+  },
+
+  c7_slide: {
+    art: "🛷",
+    give: { cosmetics: ["hoof_frost"] },
+    text: [
+      "You lay down on your tummy at the very top of the snowy slope.",
+      "“No,” said Pipkin.",
+      "“Yes,” you said.",
+      "“<em>No</em>,” said Pipkin, climbing onto your back and holding on with all four paws.",
+      "You pushed off.",
+      "It was the fastest, wildest, most wonderful thing that has ever happened to anyone. You flew down the mountain in a spray of sparkling snow, whooping, spinning, bouncing over bumps, leaving a long glittering trail behind you like a comet. Pipkin's spines were flat back in the wind. His mouth was open in a perfect O.",
+      "You came to a stop in a soft drift at the bottom, with frost all over your hooves, glittering.",
+      "Pipkin lay very still for a while. Then he said, in a small voice, “Can we do it again?”"
+    ],
+    choices: [{ t: "Shake off the snow and head for the hills", to: "c7_hills" }]
+  },
+
+  c7_hills: {
+    art: "🐇",
+    give: { treasures: ["t_mitten"] },
+    text: [
+      "The whole warren was waiting for you on the hilltop in the Frostfern Hills. Thirty hares. Forty. You lost count again.",
+      "Granny Thistledown stood in front, knitting. She did not stop knitting. But she did, very slightly, smile.",
+      { req: { flag: "juniperBrave" }, t: "And beside her stood Juniper, with a backpack on and his ears straight up. “I'm going up the mountain next month,” he announced. “On the dark night. To meet Gloam properly. I've decided.” Granny didn't say anything, but she knitted a little faster, and she looked very proud." },
+      "Granny held out one small knitted mitten, striped like a sunrise.",
+      "“For your friend,” she said, nodding at Pipkin. “Hedgehogs get cold paws. Nobody ever thinks of hedgehogs.”",
+      "Pipkin put it on. It was much too big. He refused to take it off for the rest of the day."
+    ],
+    choices: [{ t: "Wave goodbye and fly on, toward the woods", to: "c7_woods" }]
+  },
+
+  c7_woods: {
+    art: "🌲",
+    give: { treasures: ["t_poem2"] },
+    text: [
+      "In the Whispering Woods, the trees were whispering again. But not questions, this time. Just a kind of happy, rustling hum, like a crowd waiting for a parade.",
+      "Bramblewick was sitting on his mushroom, exactly where you'd left him, with ink on his paws and a brand new page in his book.",
+      "He looked up, and his scowl fell right off his face.",
+      { req: { flag: "readPoem" }, t: "“You read it,” he said. “Didn't you. I felt it. Eleven years, and I felt the ninth line <em>finish</em>.” He blinked very rapidly. “It wasn't supposed to rhyme. It was supposed to be <em>asked</em>.”" },
+      { req: { notFlag: "readPoem" }, t: "“The light's back,” he said. “And last night, at exactly the moment it came back, I finally understood my ninth line. Eleven years! It wasn't supposed to rhyme at all. It was a question. Somebody just had to go and <em>ask</em> it.”" },
+      "He tore out the new page and held it out to you. It was a poem — a whole poem, start to finish — about a unicorn with a brand-new horn and a hedgehog who was scared of everything, climbing a mountain to talk to the dark.",
+      "Every single line of it rhymed.",
+      "“Do try,” said Bramblewick gruffly, “not to cry on it. It took me all night.”"
+    ],
+    choices: [{ t: "Fly on to the gorge", to: "c7_bridge" }]
+  },
+
+  c7_bridge: {
+    art: "🧶",
+    text: [
+      "At the rickety bridge over the gorge, Grunda the troll was still knitting.",
+      "She looked up as you landed. She looked at the shining stream below. She looked at the light in the trees.",
+      "“Huh,” she said. Which, from Grunda, was practically a parade.",
+      "Then she reached into her jar of four hundred shiny things, rummaged around, and held out the strand of your mane — the glittering one you'd paid her with, back at the start of everything.",
+      "“Toll's waived,” she said. “For heroes. Don't tell anyone. I have a reputation.”",
+      "She went back to her knitting. But she was humming, and the needles were going <em>click-click-click</em> in time with the stream."
+    ],
+    choices: [{ t: "On to the Cloud Market", to: "c7_market" }]
+  },
+
+  c7_market: {
+    art: "🏮",
+    give: { cosmetics: ["neck_feathers"] },
+    text: [
+      "The Cloud Market had never been so bright. Every lantern was blazing. The frog band was playing something enthusiastic and only <em>slightly</em> wrong.",
+      "And swooping down out of the clocktower came Vex the magpie — with three small fluffy magpie chicks wobbling along behind her, flapping as hard as they could.",
+      { req: { flag: "vexFriend" }, t: "“They hatched!” she called. “The night the light came back. All three at once. Warm as toast.” She landed on your horn and looked you right in the eye. “I gave everything back, too. Every shiny thing. Told you I would. Nobody believes that.” “I believed it,” you said. And Vex, the fiercest magpie in the sky, went a bit pink around the beak." },
+      { req: { notFlag: "vexFriend" }, t: "“They hatched,” she said, a bit gruffly, landing on a lantern. “The night the light came back. That's what all the shiny things were for, you know. Keeping my eggs warm. I've given them all back now.” She ruffled her feathers. “Sorry about your bell.”" },
+      "The three chicks tumbled over to you and each dropped something at your hooves: a tiny black-and-white feather, perfectly clean, their very first. Then they fell over, because they were very new.",
+      "The market keeper threaded the feathers onto a ribbon and tied it round your neck. “There,” she said. “Magpies only give away their first feathers to family. Mind the gap.”"
+    ],
+    choices: [{ t: "Head home to the meadow", to: "c7_meadow" }]
+  },
+
+  c7_meadow: {
+    art: "🌈",
+    text: [
+      "And then you were home.",
+      "Everbloom Meadow lay spread out in the late afternoon sun, and it was <em>glowing</em>. Every blade of grass wore a little crown of light. The pond was shimmering. And the stream — your stream — was sparkling and humming and chuckling over its stones, brighter than you had ever seen it.",
+      "Everyone was there. Everyone. The forty sparrows from the willow tree. The lark. Frogs from the market, who had come down on a dandelion seed. Bats, who had come out in the daytime specially, wearing tiny sunglasses. The mole, also in sunglasses.",
+      "Somebody had hung lanterns in the willow tree. Somebody had made a cake. Somebody had made it slightly wrong, which was clearly the frogs.",
+      { req: { treasure: "t_compass" }, t: "You took out the Wandering Compass — the one that points to whatever you miss most. The needle spun round and round and round, and then stopped, and pointed at nothing in particular. You didn't miss anything any more. Everything you loved was right here." },
+      "It was a party. It was, it turned out, a party for <em>you</em>."
+    ],
+    choices: [
+      { t: "🌰 Give Pipkin back his lucky acorn", to: "c7_acorn", req: { treasure: "t_acorn" }, trait: "kind" },
+      { t: "💃 Dance until your hooves glow", to: "c7_party", trait: "brave" },
+      { t: "📖 Tell everyone the whole story", to: "c7_party", trait: "clever" }
+    ]
+  },
+
+  c7_acorn: {
+    art: "🌳",
+    give: { cosmetics: ["head_acorn"], badges: ["b_lucky"] },
+    text: [
+      "You found Pipkin hiding behind the cake, because the party was very loud.",
+      "You took out the lucky acorn — the slightly damp one he'd given you on the very first morning, when he was too frightened to breathe — and held it out.",
+      "“It worked,” you said. “You said you'd never tested it. Well. We tested it.”",
+      "Pipkin stared at it. Then — very carefully, the way you'd do something important — he dug a little hole beside the stream and planted it.",
+      { req: { treasure: "t_cloudpuff" }, t: "You took out the bottled cloud from the market and shook it. It rained, very slightly, right on top of the acorn." },
+      "The shimmering stream-water soaked into the earth. There was a pause. Then a green shoot poked up. Then a sapling. Then, in about the time it takes to sneeze, a whole young oak tree stood beside the stream, with leaves that glowed faintly gold at the edges, and acorns growing on it that hummed when the wind blew.",
+      "Pipkin looked up at it for a long time.",
+      "“It's lucky,” he said, in a wobbly voice. “It was always lucky. I just hadn't tested it.”"
+    ],
+    choices: [{ t: "Go back to the party", to: "c7_party" }]
+  },
+
+  c7_party: {
+    art: "🎉",
+    give: { cosmetics: ["aura_confetti"] },
+    text: [
+      "You danced until your hooves glowed. You told the whole story, start to finish, three times, and each time it got a little bit bigger, especially the bit with the bats.",
+      "The frogs played. The bats danced, extremely badly, upside down from the willow. The sparrow who had called you rude on the very first morning flew down, landed on your nose, blinked twice, and said:",
+      "“...Fine. <em>Fine.</em> Well done.”",
+      "Then he flew off, muttering, and you could tell it was the nicest thing he had ever said to anyone.",
+      "Somebody put a party hat on you. You kept it on.",
+      "Then, as the sky turned gold and pink and the soft blue of twilight, everybody went quiet. Because someone was coming up the meadow. Someone very large, and very slow, and very, very old."
+    ],
+    choices: [{ t: "Turn and look", to: "c7_turtle" }]
+  },
+
+  c7_turtle: {
+    art: "🐢",
+    text: [
+      "It was the turtle from the edge of the Cloud Market — the one who had told you about the Moonstone, and called you an <em>appointment</em>. How she had got down from the sky, nobody knew. Turtles have their ways.",
+      "She walked right up the middle of the meadow, past the cake, past the frogs, past the bats in their sunglasses, until she was standing in front of you.",
+      "“Well now,” she said. “Look at you. Right on time.”",
+      "She lowered her enormous head and set something on the grass at your hooves: a thin silver circlet with a small crescent moon at the front, glowing softly, the same pearly light as the Moonstone.",
+      "“A thousand years ago,” she said, “a unicorn put the Moonstone in the well, and looked after the light, and looked after everyone it touched. She was called the Keeper. There has not been a Keeper since.” She blinked, very slowly. “Until now.”",
+      "Pipkin made a noise like a kettle.",
+      "“Keeper of the Moonwell,” said the turtle. “If you'll have the job.”"
+    ],
+    choices: [
+      { t: "🌙 “I'll have it.”", to: "c7_keeper" },
+      { t: "🦔 “Only if Pipkin can be the Keeper's Assistant.”", to: "c7_keeper", trait: "kind", set: { pipkinAssistant: true } }
+    ]
+  },
+
+  c7_keeper: {
+    art: "👑",
+    give: { cosmetics: ["head_keeper", "horn_keeper"], badges: ["b_keeper"] },
+    text: [
+      "You bowed your head, and the turtle placed the circlet on it, just behind your horn.",
+      "The moment it touched you, your horn blazed — brighter than ever before, a clear, warm, silver-gold light that lit up the whole meadow, and the stream sang, and every single creature there cheered so loudly that the willow tree shook.",
+      { req: { flag: "pipkinAssistant" }, t: "The turtle looked down at Pipkin. “Keeper's Assistant,” she said gravely. “An important job. Mostly worrying.” Pipkin stood up so straight he was nearly a whole inch taller. “I,” he said, “am <em>extremely</em> qualified.”" },
+      "And then, high above the meadow, the first star came out.",
+      "And then — just for a moment, so quick you might have imagined it — something huge and soft and dark rippled across the sky in front of the moon, like a wave. Like somebody very far away, waving hello.",
+      "Everyone looked at you.",
+      "You looked up, and waved back."
+    ],
+    choices: [{ t: "✨ The End", to: "c7_end" }]
+  },
+
+  c7_end: {
+    art: "🌙",
+    endsChapter: "ch7",
+    text: [
+      "That night you slept in the long grass of Everbloom Meadow, exactly where you had woken up on the morning your horn woke up.",
+      "Pipkin curled up against your chest like a small warm pinecone, wearing one enormous striped mitten.",
+      "The stream hummed. The stars came out one at a time. You counted them, and this time you didn't lose your place at all.",
+      "Once every month after that, on one dark night, the moon went out. And all across the land, the hares and the frogs and the bats and the badgers and the trolls looked up and said, <em>“There goes Gloam,”</em> and smiled.",
+      "And on that night, every month, a unicorn could be seen at the top of Mount Moonwell, sitting beside an enormous friendly shadow, pointing out pictures in the stars.",
+      "Mostly hedgehogs.",
+      "<strong>— The End —</strong>"
+    ],
+    choices: [{ t: "🌟 See your Legend", to: "c7_legend" }]
+  },
+
+  c7_legend: {
+    art: "🏆",
+    legend: true,
+    text: [
+      "The whole story, all seven chapters, from the very first tingle to the very last star. Here is how you did it."
+    ],
+    choices: [{ t: "💌 Wait — there's one more thing…", to: "c7_letter" }]
+  },
+
+  /* The very last page. Edit the words in "letter" to change the note. */
+  c7_letter: {
+    art: "💌",
+    letter: {
+      lines: ["You did it!", "I'm proud of you!"],
+      sign: "Love, Dad"
+    },
+    text: [
+      "Tucked inside the very back cover of the storybook, there is an envelope. It has your name on it."
+    ],
+    choices: [
+      { t: "🎠 Dress up in the Stable", to: "c7_letter", goStable: true },
+      { t: "🗺️ Replay a chapter and find the paths you missed", to: "c7_letter", goMap: true }
     ]
   }
 
   }
 }
+
 
   ]
 };

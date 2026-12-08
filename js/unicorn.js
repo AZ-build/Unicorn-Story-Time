@@ -147,6 +147,21 @@ const Unicorn = (function () {
       inner = `<polygon points="290,60 324,60 309,8" fill="${h.c1}" stroke="${h.c2}" stroke-width="2.5" stroke-linejoin="round"/>
                <path d="M 294 48 L 320 48 M 297 36 L 316 36" stroke="${h.c2}" stroke-width="3.5" stroke-linecap="round"/>
                <circle cx="309" cy="6" r="6" fill="${h.c2}"/>`;
+    } else if (h.type === "bobble") {
+      // a knitted hat with a hole for the horn (the horn is drawn on top of it)
+      inner = `<path d="M 268 70 C 264 34 286 16 306 16 C 328 16 348 34 344 70 Z" fill="${h.c1}" stroke="${h.c2}" stroke-width="2.5" stroke-linejoin="round"/>
+               <path d="M 274 46 C 296 40 318 40 340 46 M 270 58 C 296 52 318 52 343 58" stroke="${h.c2}" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+               <rect x="262" y="62" width="88" height="15" rx="7.5" fill="${h.c2}" stroke="${h.c1}" stroke-width="2"/>
+               <path d="M 270 69 h 72" stroke="${h.c1}" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/>
+               <circle cx="306" cy="12" r="13" fill="${h.c2}"/>
+               <circle cx="301" cy="8" r="4" fill="#fff" opacity=".6"/>`;
+    } else if (h.type === "keeper") {
+      inner = `<defs><radialGradient id="kg"><stop offset="0%" stop-color="#FFF6C9" stop-opacity=".9"/><stop offset="100%" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient></defs>
+               <path d="M 272 66 C 290 58 318 56 338 62" stroke="${h.c2}" stroke-width="6" fill="none" stroke-linecap="round"/>
+               <path d="M 272 66 C 290 58 318 56 338 62" stroke="${h.c1}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+               <circle class="u-hornglow" cx="334" cy="50" r="20" fill="url(#kg)"/>
+               <path transform="translate(334,50)" d="M 2 -11 A 11 11 0 1 0 2 11 A 8 8 0 1 1 2 -11 Z" fill="${h.c1}" stroke="${h.c2}" stroke-width="1.6"/>
+               <circle cx="326" cy="40" r="1.8" fill="#fff"/><circle cx="344" cy="58" r="1.4" fill="#fff"/>`;
     }
     return `<g transform="rotate(-14 305 95)">${inner}</g>`;
   }
@@ -256,9 +271,10 @@ const Unicorn = (function () {
 
   ${neckBack(neck)}
   ${manePaths(mane)}
+  ${head.type === "bobble" ? headSvg(head) : ""}
   ${hornSvg(horn)}
   ${neckFront(neck)}
-  ${headSvg(head)}
+  ${head.type === "bobble" ? "" : headSvg(head)}
 </svg>`;
   }
 

@@ -18,7 +18,10 @@ const COSMETICS = {
     { id:"coat_peach",  name:"Peach Glow",    emoji:"🍑", coat:"#FFE6D6", shade:"#FCCBAE", line:"#E3A883" },
     { id:"coat_mid",    name:"Midnight Blue", emoji:"🌌", coat:"#3B3F6B", shade:"#2C2F52", line:"#1E2039", dark:true },
     { id:"coat_storm",  name:"Storm Cloud",   emoji:"☁️", coat:"#C9CEDA", shade:"#AEB4C4", line:"#8890A3" },
-    { id:"coat_cocoa",  name:"Cocoa Bean",    emoji:"🤎", coat:"#C99A76", shade:"#B2825E", line:"#8E6244" }
+    { id:"coat_cocoa",  name:"Cocoa Bean",    emoji:"🤎", coat:"#C99A76", shade:"#B2825E", line:"#8E6244" },
+    { id:"coat_frost",  name:"Frost Opal",    emoji:"🧊", coat:"#E4F4FF", shade:"#C8E4F7", line:"#9CC4E0" },
+    { id:"coat_moon",   name:"Moonlit Silver",emoji:"🌕", coat:"#EEF1FA", shade:"#D5DBEC", line:"#A9B3CF" },
+    { id:"coat_gold",   name:"Golden Hour",   emoji:"🌇", coat:"#FFE9BC", shade:"#F8D38E", line:"#D9AE62" }
   ]},
 
   mane: { label: "Mane", emoji: "💫", items: [
@@ -31,7 +34,9 @@ const COSMETICS = {
     { id:"mane_ember",   name:"Ember",       emoji:"🔥", style:"flow", c1:"#FF9A5B", c2:"#FFD07A", c3:"#F26D4E" },
     { id:"mane_frost",   name:"Frostfall",   emoji:"❄️", style:"curl", c1:"#D6F2FF", c2:"#AEE0F5", c3:"#EAF9FF", sparkle:true },
     { id:"mane_moss",    name:"Deep Forest", emoji:"🍃", style:"curl", c1:"#5EA87A", c2:"#8CCB93", c3:"#3F7D5C" },
-    { id:"mane_plum",    name:"Plum Twilight",emoji:"🍇",style:"flow", c1:"#9B6BC4", c2:"#D2A0E8", c3:"#7A4CA0" }
+    { id:"mane_plum",    name:"Plum Twilight",emoji:"🍇",style:"flow", c1:"#9B6BC4", c2:"#D2A0E8", c3:"#7A4CA0" },
+    { id:"mane_aurora",  name:"Sky Lights",  emoji:"🌌", style:"flow", c1:"#6FF0B4", c2:"#F59BD8", c3:"#3FC8B0", c4:"#B99BFF", c5:"#8FE7FF", rainbow:true, sparkle:true },
+    { id:"mane_crystal", name:"Cave Crystal",emoji:"💠", style:"curl", c1:"#9FE6F2", c2:"#E2D4FF", c3:"#6CC8DD", sparkle:true }
   ]},
 
   horn: { label: "Horn", emoji: "🦄", items: [
@@ -41,7 +46,10 @@ const COSMETICS = {
     { id:"horn_candy",  name:"Peppermint",  emoji:"🍬", c1:"#FFFFFF", c2:"#FF7A9C", stripe:true },
     { id:"horn_star",   name:"Fallen Star", emoji:"🌟", c1:"#FFF0B8", c2:"#FFC94D", glow:true, sparkle:true },
     { id:"horn_moon",   name:"Moonsilver",  emoji:"🌙", c1:"#EAF0FF", c2:"#A9B6D8", glow:true },
-    { id:"horn_coral",  name:"Coral Spiral",emoji:"🪸", c1:"#FFC3B0", c2:"#F08A6E" }
+    { id:"horn_coral",  name:"Coral Spiral",emoji:"🪸", c1:"#FFC3B0", c2:"#F08A6E" },
+    { id:"horn_crystal2",name:"Singing Crystal",emoji:"🎵", c1:"#E6FBFF", c2:"#7FD0E6", glow:true, sparkle:true },
+    { id:"horn_aurora", name:"Aurora",      emoji:"🌈", c1:"#C8FFE6", c2:"#E79BF0", glow:true },
+    { id:"horn_keeper", name:"Keeper's Light",emoji:"👑", c1:"#FFFBEA", c2:"#F2C55E", glow:true, sparkle:true }
   ]},
 
   wings: { label: "Wings", emoji: "🪽", items: [
@@ -51,7 +59,11 @@ const COSMETICS = {
     { id:"wings_crystal",name:"Crystal",     emoji:"💠", type:"crystal", c1:"#D6F4FF", c2:"#96D9F5", op:0.7 },
     { id:"wings_gold",   name:"Golden",      emoji:"✨", type:"feather", c1:"#FFE9A8", c2:"#F0C55E", op:0.95 },
     { id:"wings_leaf",   name:"Leafwing",    emoji:"🍃", type:"butterfly", c1:"#BDEFC6", c2:"#8FD9A0", op:0.85 },
-    { id:"wings_dusk",   name:"Dusk Feather",emoji:"🌒", type:"feather", c1:"#6C74B0", c2:"#4A5390", op:0.95 }
+    { id:"wings_dusk",   name:"Dusk Feather",emoji:"🌒", type:"feather", c1:"#6C74B0", c2:"#4A5390", op:0.95 },
+    { id:"wings_aurora", name:"Aurora",      emoji:"🌌", type:"butterfly", c1:"#9DF5CF", c2:"#F2A6E2", op:0.8 },
+    { id:"wings_moth",   name:"Moonmoth",    emoji:"🦋", type:"butterfly", c1:"#E9E4FF", c2:"#B8B2E8", op:0.85 },
+    { id:"wings_snow",   name:"Snowflake",   emoji:"❄️", type:"crystal", c1:"#F2FBFF", c2:"#BFE6FA", op:0.8 },
+    { id:"wings_star",   name:"Starlight",   emoji:"🌠", type:"feather", c1:"#FFF7D6", c2:"#FFE08A", op:0.95 }
   ]},
 
   hooves: { label: "Hooves", emoji: "🎠", items: [
@@ -60,7 +72,9 @@ const COSMETICS = {
     { id:"hoof_silver",name:"Silver Dipped",emoji:"🥈",c1:"#D8DEE8" },
     { id:"hoof_pink",  name:"Glitter Pink",emoji:"💖", c1:"#FF9FC4", glitter:true },
     { id:"hoof_mint",  name:"Sea Glass",   emoji:"🫧", c1:"#9EE0CB" },
-    { id:"hoof_flame", name:"Emberstep",   emoji:"🔥", c1:"#FF9A5B", glitter:true }
+    { id:"hoof_flame", name:"Emberstep",   emoji:"🔥", c1:"#FF9A5B", glitter:true },
+    { id:"hoof_frost", name:"Frostprint",  emoji:"🧊", c1:"#BFE6FA", glitter:true },
+    { id:"hoof_star",  name:"Stardust",    emoji:"🌟", c1:"#FFE08A", glitter:true }
   ]},
 
   headwear: { label: "Head", emoji: "👑", items: [
@@ -70,7 +84,11 @@ const COSMETICS = {
     { id:"head_leaf",   name:"Leaf Circlet",  emoji:"🍀", type:"flowers", c1:"#8FD9A0", c2:"#BDEFC6", c3:"#6DBF83" },
     { id:"head_star",   name:"Star Clip",     emoji:"⭐", type:"clip", c1:"#FFD54D" },
     { id:"head_party",  name:"Party Hat",     emoji:"🎉", type:"party", c1:"#FF8FB1", c2:"#7FC4F5" },
-    { id:"head_moon",   name:"Moon Circlet",  emoji:"🌙", type:"crown", c1:"#EAF0FF", c2:"#A9B6D8" }
+    { id:"head_moon",   name:"Moon Circlet",  emoji:"🌙", type:"crown", c1:"#EAF0FF", c2:"#A9B6D8" },
+    { id:"head_snow",   name:"Snowflake Tiara", emoji:"❄️", type:"crown", c1:"#F2FBFF", c2:"#9CC4E0" },
+    { id:"head_bobble", name:"Granny's Bobble Hat", emoji:"🧶", type:"bobble", c1:"#FF8FB1", c2:"#FFF3C9" },
+    { id:"head_acorn",  name:"Acorn Crown",   emoji:"🌰", type:"flowers", c1:"#C99A76", c2:"#8FD9A0", c3:"#E0B070" },
+    { id:"head_keeper", name:"Keeper's Circlet", emoji:"🌙", type:"keeper", c1:"#FFFBEA", c2:"#D9C07A" }
   ]},
 
   neckwear: { label: "Neck", emoji: "🧣", items: [
@@ -80,7 +98,10 @@ const COSMETICS = {
     { id:"neck_cape",   name:"Star Cape",    emoji:"🌟", type:"cape", c1:"#5C63A8", c2:"#FFE28A" },
     { id:"neck_moss",   name:"Mosswoven Cloak",emoji:"🍂",type:"cape", c1:"#5E8F63", c2:"#C7E6A8" },
     { id:"neck_pearl",  name:"Pearl Strand", emoji:"📿", type:"bell", c1:"#FFF6FA", c2:"#F5D9E8" },
-    { id:"neck_sun",    name:"Sunburst Cape",emoji:"☀️", type:"cape", c1:"#FFB35B", c2:"#FFE9A8" }
+    { id:"neck_sun",    name:"Sunburst Cape",emoji:"☀️", type:"cape", c1:"#FFB35B", c2:"#FFE9A8" },
+    { id:"neck_gloam",  name:"Night-Friend Cape",emoji:"🌑", type:"cape", c1:"#23204A", c2:"#C9D0FF" },
+    { id:"neck_aurora", name:"Aurora Cape",  emoji:"🌌", type:"cape", c1:"#3FB89A", c2:"#F7B5E6" },
+    { id:"neck_feathers",name:"Magpie Feathers",emoji:"🪶", type:"bell", c1:"#2B2B3A", c2:"#FFFFFF" }
   ]},
 
   aura: { label: "Magic", emoji: "🌟", items: [
@@ -91,7 +112,11 @@ const COSMETICS = {
     { id:"aura_fire",   name:"Fireflies",   emoji:"🪰", glyphs:["🟡","✦","🟨","⋆"] },
     { id:"aura_snow",   name:"Snowfall",    emoji:"❄️", glyphs:["❄️","✦","❄","⋆"] },
     { id:"aura_petal",  name:"Petalstorm",  emoji:"🌸", glyphs:["🌸","🌺","🌸","✿"] },
-    { id:"aura_leaf",   name:"Leaf Whirl",  emoji:"🍃", glyphs:["🍃","🍂","🍃","❧"] }
+    { id:"aura_leaf",   name:"Leaf Whirl",  emoji:"🍃", glyphs:["🍃","🍂","🍃","❧"] },
+    { id:"aura_notes",  name:"Whale Song",  emoji:"🎶", glyphs:["🎵","🎶","♪","♫"] },
+    { id:"aura_moon",   name:"Little Moons",emoji:"🌙", glyphs:["🌙","✦","🌕","⋆"] },
+    { id:"aura_hearts", name:"Heartglow",   emoji:"💗", glyphs:["💗","💖","♡","✦"] },
+    { id:"aura_confetti",name:"Party Confetti",emoji:"🎊", glyphs:["🎊","🎉","✦","🎈"] }
   ]}
 };
 
@@ -115,7 +140,16 @@ const TREASURES = {
   t_lens:       { name:"Truthglass",         emoji:"🔍", ch:3, desc:"Look through it and lies look a bit purple." },
   t_map:        { name:"Half a Map",         emoji:"🗺️", ch:3, desc:"The important half is missing. Of course it is." },
   t_marble:     { name:"Sky Marble",         emoji:"🔮", ch:3, desc:"There's a tiny storm inside. It has weather." },
-  t_charm:      { name:"Magpie's Charm",     emoji:"💍", ch:3, desc:"Stolen. Then stolen back. Then given, properly, at last." }
+  t_charm:      { name:"Magpie's Charm",     emoji:"💍", ch:3, desc:"Stolen. Then stolen back. Then given, properly, at last." },
+  t_shell:      { name:"Whale-Song Shell",   emoji:"🐚", ch:4, desc:"Hold it to your ear. A whale is singing about a goat." },
+  t_frostfern:  { name:"Frost Fern",         emoji:"🌿", ch:4, desc:"A fern made of ice. It chimes when you shake it and never, ever melts." },
+  t_map2:       { name:"Juniper's Half",     emoji:"🗺️", ch:4, desc:"The other half of the map. It shows the Singing Way through the mountain." },
+  t_echo:       { name:"Echo Crystal",       emoji:"🔮", ch:5, desc:"Whisper into it and it whispers back — plus one word of its own." },
+  t_batcard:    { name:"Upside-Down Card",   emoji:"🦇", ch:5, desc:"It says THANK YOU FOR VISITING. You have to read it standing on your head." },
+  t_locket:     { name:"Keeper's Locket",    emoji:"🌙", ch:5, desc:"A crescent locket with a tiny mirror inside. It was waiting for you." },
+  t_shadow:     { name:"Scrap of Shadow",    emoji:"🖤", ch:6, desc:"A gift from Gloam. Not a nightlight — a night-friend." },
+  t_mitten:     { name:"Sunrise Mitten",     emoji:"🧤", ch:7, desc:"Knitted by Granny Thistledown. Much too big for Pipkin. He loves it." },
+  t_poem2:      { name:"The Finished Poem",  emoji:"📜", ch:7, desc:"Bramblewick's poem about your adventure. Every single line rhymes." }
 };
 
 /* ---------- BADGES ------------------------------------------- */
@@ -137,7 +171,20 @@ const BADGES = {
   b_ch2:       { name:"Woods Wanderer",   emoji:"🌲", desc:"Finished Chapter Two." },
   b_ch3:       { name:"Cloud Climber",    emoji:"☁️", desc:"Finished Chapter Three." },
   b_rewind:    { name:"Second Thoughts",  emoji:"⏪", desc:"Went back and chose differently. Smart." },
-  b_allpaths:  { name:"Every Road",       emoji:"🛤️", desc:"Found a path that most players never see." }
+  b_allpaths:  { name:"Every Road",       emoji:"🛤️", desc:"Found a path that most players never see." },
+  b_words100:  { name:"Word Wizard",      emoji:"🧙", desc:"Collected 100 fancy words. Astonishing." },
+  b_ch4:       { name:"Whale Rider",      emoji:"🐋", desc:"Finished Chapter Four." },
+  b_ch5:       { name:"Cave Singer",      emoji:"💎", desc:"Finished Chapter Five." },
+  b_ch6:       { name:"Friend of the Dark", emoji:"🌑", desc:"Finished Chapter Six." },
+  b_ch7:       { name:"Home Again",       emoji:"🌅", desc:"Finished the whole story!" },
+  b_memory:    { name:"Sharp Memory",     emoji:"🧊", desc:"Remembered a whole pattern by heart." },
+  b_stars:     { name:"Stargazer",        emoji:"🌠", desc:"Found a picture hiding in the stars." },
+  b_truth:     { name:"Truth Seeker",     emoji:"🔍", desc:"Saw through a fib with the Truthglass." },
+  b_keymaster: { name:"Key Keeper",       emoji:"🗝️", desc:"Found the second lock the star key opens." },
+  b_poet:      { name:"The Ninth Line",   emoji:"📜", desc:"Finished a poem that waited eleven years." },
+  b_firstdrop: { name:"The First Drop",   emoji:"💧", desc:"Gave the Moonwell its very first drop." },
+  b_lucky:     { name:"Lucky Oak",        emoji:"🌳", desc:"Helped Pipkin finally test his lucky acorn." },
+  b_keeper:    { name:"Keeper of the Moonwell", emoji:"👑", desc:"Brought the light home." }
 };
 
 /* ---------- MILESTONE UNLOCKS -------------------------------
@@ -160,13 +207,16 @@ const UNLOCKS = [
   { type:"treasures", n:9,  item:"neck_bell",   label:"9 treasures" },
   { type:"treasures", n:12, item:"head_gold",   label:"12 treasures" },
   { type:"treasures", n:15, item:"wings_gold",  label:"15 treasures" },
-  { type:"treasures", n:18, item:"coat_mid",    label:"every treasure" },
+  { type:"treasures", n:21, item:"hoof_star",   label:"21 treasures" },
+  { type:"treasures", n:Object.keys(TREASURES).length, item:"coat_mid", label:"every treasure" },
 
   { type:"badges", n:4,  item:"hoof_pink",   label:"4 badges" },
   { type:"badges", n:7,  item:"mane_frost",  label:"7 badges" },
   { type:"badges", n:10, item:"coat_peach",  label:"10 badges" },
   { type:"badges", n:13, item:"neck_cape",   label:"13 badges" },
   { type:"badges", n:16, item:"mane_plum",   label:"16 badges" },
+  { type:"badges", n:20, item:"horn_aurora", label:"20 badges" },
+  { type:"badges", n:25, item:"wings_snow",  label:"25 badges" },
 
   { type:"chapters", n:1, item:"head_leaf",     label:"finishing Chapter 1" },
   { type:"chapters", n:2, item:"wings_crystal", label:"finishing Chapter 2" },
@@ -174,6 +224,11 @@ const UNLOCKS = [
   { type:"chapters", n:3, item:"coat_storm",    label:"finishing Chapter 3" },
   { type:"chapters", n:3, item:"neck_sun",      label:"finishing Chapter 3" },
   { type:"chapters", n:3, item:"aura_leaf",     label:"finishing Chapter 3" },
+  { type:"chapters", n:4, item:"head_snow",     label:"finishing Chapter 4" },
+  { type:"chapters", n:5, item:"mane_crystal",  label:"finishing Chapter 5" },
+  { type:"chapters", n:6, item:"wings_moth",    label:"finishing Chapter 6" },
+  { type:"chapters", n:7, item:"coat_gold",     label:"finishing the whole story" },
+  { type:"chapters", n:7, item:"neck_aurora",   label:"finishing the whole story" },
 
   { type:"brave",   n:5, item:"horn_coral", label:"5 brave choices" },
   { type:"kind",    n:5, item:"coat_cocoa", label:"5 kind choices" },
@@ -181,5 +236,6 @@ const UNLOCKS = [
   { type:"curious", n:5, item:"head_party", label:"5 curious choices" },
 
   { type:"curious", n:7, item:"wings_leaf", label:"7 curious choices" },
-  { type:"words", n:93, item:"horn_star", label:"93 fancy words — nearly the whole chest" }
+  { type:"words", n:110, item:"aura_hearts", label:"110 fancy words" },
+  { type:"words", n:Object.keys(WORDS).length - 5, item:"horn_star", label:(Object.keys(WORDS).length - 5) + " fancy words — nearly the whole chest" }
 ];

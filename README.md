@@ -7,12 +7,17 @@ seven-year-old who reads better than her grade level.
 
 ## What it does
 
-- Three chapters (~7,000 words) of branching story at a 3rd–4th grade reading level
-- Tap **any** glowing word for a kid-friendly definition — words collect themselves as she reads
-- A hidden Brave / Kind / Clever / Curious trait system that unlocks different paths later on
-- Riddles and number puzzles with hints, and no way to fail them
-- 62 unicorn cosmetics, 18 treasures, 97 collectable words, 17 badges
-- Three save slots, automatic saving, rewind-one-step, and start-fresh
+- Seven chapters (~15,000 words, 123 pages) of branching story at a 3rd–4th grade
+  reading level, with a real ending and a "Your Legend" finale page
+- Earlier choices echo forward: most treasures from Chapters 1–3 unlock special
+  choices or extra paragraphs later on
+- Tap **any** glowing word for a kid-friendly definition — 128 words collect themselves as she reads
+- 🗣️ **Read to me** — the phone reads each page and the choices aloud, highlighting as it goes
+- A hidden Brave / Kind / Clever / Curious trait system that unlocks different paths
+- Riddles, number puzzles, a memory-pattern game and a connect-the-stars game — no way to fail any of them
+- 87 unicorn looks, 27 treasures, 30 badges
+- Chapter title cards, a different sky and drifting scenery for every chapter, little sound effects
+- Three save slots, automatic saving, rewind-one-step, text size, and start-fresh
 - Works completely offline once installed
 
 ## How it's built
@@ -29,6 +34,7 @@ data/story.js   ALL the story content — edit this to write more
 data/words.js   the Word Chest glossary
 data/rewards.js cosmetics, treasures, badges, milestone unlocks
 js/unicorn.js   draws the customizable unicorn as SVG
+js/extras.js    sound effects, read-aloud, chapter scenery
 js/engine.js    saving, traits, choices, rewards
 js/ui.js        screens and rendering
 ```
