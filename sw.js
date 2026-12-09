@@ -1,6 +1,6 @@
 /* Service worker — makes the game work with no internet at all. */
 
-const CACHE = "unicorn-story-time-v6";
+const CACHE = "unicorn-story-time-v7";
 
 const FILES = [
   "./",
@@ -23,7 +23,8 @@ const FILES = [
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
   "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png"
+  "./icons/favicon-32.png",
+  "https://az-build.github.io/playground/back.js"
 ];
 
 self.addEventListener("install", e => {
@@ -33,7 +34,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("unicorn-story-time-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -46,7 +47,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith((async () => {
-    const cached = await caches.match(e.request);
+    const cached = await caches.match(e.request, { ignoreSearch: e.request.mode === "navigate" });
     const net = fetch(e.request).then(res => {
       if (res && res.ok) {
         const copy = res.clone();
